@@ -476,8 +476,17 @@
         <div class="directory-item">
           <strong>NewtonCAN</strong>
           <p>Community resource coordination and connections to local support. Ask about current housing, food, financial assistance and referral options.</p>
-          <p>Confirm current services, eligibility and intake procedures directly.</p>
+          <p>NewtonCAN is an online resource guide and is not staffed to provide individual assistance.</p>
           <a href="https://www.newtoncan.org/" target="_blank" rel="noopener">Visit NewtonCAN</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Garden of Gethsemane Homeless Shelter</strong>
+          <p>Emergency and transitional shelter for individuals and families, along with meals and community outreach. Shelter intake requires a referral from an appropriate agency. NewtonCAN reports limited capacity due to storm damage, so call before relying on this option.</p>
+          <p>Phone: 770-787-8519</p>
+          <p>Address: 7133 Turner Lake Circle SW, Covington, GA 30014</p>
+          <p>Call to ask about referrals and current bed availability.</p>
+          <a href="https://www.gardenofgethsemanehomelessshelter.org/" target="_blank" rel="noopener">Visit shelter website</a>
         </div>
 
         <div class="directory-item">
@@ -485,6 +494,33 @@
           <p>Transitional housing for families with minor children in Newton and Rockdale Counties. This is not a same-day emergency shelter. The organization's website currently says it is working toward returning to full service, so call to confirm whether intake is open before relying on this option.</p>
           <p>Intake: 470-721-4549</p>
           <a href="https://familypromiseofnewrock.org/get-help/" target="_blank" rel="noopener">Local program details and intake</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>FaithWorks</strong>
+          <p>Limited emergency rent and utility assistance for qualifying Newton County residents. NewtonCAN lists assistance of up to $150, subject to program rules and funding. Applications are taken in person on Wednesdays and Fridays from 9:00–11:00 a.m.</p>
+          <p>Phone: 770-784-1884</p>
+          <p>Address: 7129 Turner Lake Circle SW, Covington, GA 30014</p>
+          <p>Ask about required paperwork before visiting. Assistance is limited and not guaranteed.</p>
+          <a href="https://www.newtoncan.org/financial-help" target="_blank" rel="noopener">View financial assistance details</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Salvation Army – Covington Service Center</strong>
+          <p>Emergency assistance may include rent, utility bills, food and other basic needs. Assistance is subject to eligibility, funding and program limits. NewtonCAN lists a once-in-a-lifetime limit for certain rent or utility assistance.</p>
+          <p>Phone: 770-786-2107 or 770-788-8274</p>
+          <p>Address: 5193 Washington Street SW, Covington, GA 30014</p>
+          <p>Call first to confirm current intake procedures and available funding.</p>
+          <a href="https://www.salvationarmyusa.org/ga/covington/washington-st-sw-1/" target="_blank" rel="noopener">Visit Covington service center</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Community Food Pantry</strong>
+          <p>Grocery assistance for individuals and families experiencing food insecurity in the Covington area.</p>
+          <p>Phone: 770-784-0037</p>
+          <p>Address: 7125 Turner Lake Circle SW, Covington, GA 30014</p>
+          <p>Call to confirm distribution days, hours and any eligibility requirements before visiting.</p>
+          <a href="https://www.newtoncan.org/food" target="_blank" rel="noopener">View Newton County food resources</a>
         </div>
 
         <div class="directory-item">
@@ -610,7 +646,7 @@
     {
       name: "Gateway Domestic Violence Center",
       county: ["hall"],
-      needs: ["safety", "housing", "family", "multiple"],
+      needs: ["safety"],
       situations: ["homeless", "risk", "housed", "unsure"],
       description: "Confidential crisis support, emergency shelter and advocacy for survivors of domestic violence and their children. Call the 24-hour hotline.",
       phone: "24-hour crisis hotline: 770-536-5860",
@@ -680,7 +716,7 @@
     {
       name: "Family Haven of Forsyth County",
       county: ["forsyth"],
-      needs: ["safety", "housing", "family", "multiple"],
+      needs: ["safety"],
       situations: ["homeless", "risk", "housed", "unsure"],
       description: "Confidential emergency shelter, crisis support, legal advocacy and other services for survivors of domestic violence and their children. Call the 24-hour crisis hotline.",
       phone: "24-hour crisis hotline: 770-887-1121",
@@ -702,10 +738,20 @@
       county: ["newton"],
       needs: ["housing", "rent", "utilities", "food", "family", "transport", "multiple"],
       situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Community resource coordination and connections to local support. Ask about current housing, food, financial assistance and referral options.",
+      description: "Online community resource guide with connections to local housing, food, financial assistance and other support. NewtonCAN is not staffed to provide individual assistance or referrals.",
       phone: "Contact through the organization website.",
       link: "https://www.newtoncan.org/",
       linkText: "Visit NewtonCAN"
+    },
+    {
+      name: "Garden of Gethsemane Homeless Shelter",
+      county: ["newton"],
+      needs: ["housing", "food", "family", "multiple"],
+      situations: ["homeless", "unsure"],
+      description: "Emergency and transitional shelter for individuals and families, along with meals and community outreach. Shelter intake requires a referral from an appropriate agency. NewtonCAN reports limited capacity due to storm damage. Call before relying on this option.",
+      phone: "770-787-8519",
+      link: "https://www.gardenofgethsemanehomelessshelter.org/",
+      linkText: "Visit shelter website"
     },
     {
       name: "Family Promise of NewRock",
@@ -716,6 +762,36 @@
       phone: "Intake: 470-721-4549",
       link: "https://familypromiseofnewrock.org/get-help/",
       linkText: "Local program details and intake"
+    },
+    {
+      name: "FaithWorks",
+      county: ["newton"],
+      needs: ["rent", "utilities", "multiple"],
+      situations: ["risk", "housed", "unsure"],
+      description: "Limited emergency rent and utility assistance for qualifying Newton County residents. NewtonCAN lists assistance of up to $150, subject to program rules and funding. Applications are taken in person Wednesdays and Fridays from 9:00–11:00 a.m. Call to confirm current requirements.",
+      phone: "770-784-1884",
+      link: "https://www.newtoncan.org/financial-help",
+      linkText: "View financial assistance details"
+    },
+    {
+      name: "Salvation Army – Covington Service Center",
+      county: ["newton"],
+      needs: ["rent", "utilities", "food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Emergency assistance may include rent, utility bills, food and other basic needs. Assistance is subject to eligibility, funding and program limits. Call first to confirm current intake procedures and availability.",
+      phone: "770-786-2107 or 770-788-8274",
+      link: "https://www.salvationarmyusa.org/ga/covington/washington-st-sw-1/",
+      linkText: "Visit Covington service center"
+    },
+    {
+      name: "Community Food Pantry",
+      county: ["newton"],
+      needs: ["food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Grocery assistance for individuals and families experiencing food insecurity in the Covington area. Call to confirm distribution days, hours and eligibility requirements.",
+      phone: "770-784-0037",
+      link: "https://www.newtoncan.org/food",
+      linkText: "View Newton County food resources"
     },
     {
       name: "Project ReNeWal",
