@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Local Resources | Georgia Pathways</title>
+
+<style>
+:root {
+  --green: #294d3d;
+  --sage: #829b86;
+  --light: #eaf0e9;
+  --cream: #faf9f5;
+  --white: #fff;
+  --text: #343d37;
+  --muted: #747e76;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+header {
+  background: white;
+  border-bottom: 1px solid #e7e9e4;
+}
+
+.nav {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--green);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.hero {
+  background: var(--light);
+  text-align: center;
+  padding: 65px 20px;
+}
+
+.eyebrow {
+  color: var(--sage);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 5vw, 48px);
+  margin: 12px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 22px;
+}
+
+.county-section {
+  margin-bottom: 65px;
+}
+
+.county-heading {
+  border-bottom: 2px solid #dce5db;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.county-heading h2 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 32px;
+}
+
+.county-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.category-title {
+  color: var(--sage);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 28px 0 15px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.resource-card {
+  background: white;
+  border: 1px solid #e7eae4;
+  border-radius: 9px;
+  padding: 24px;
+}
+
+.resource-card h3 {
+  color: var(--green);
+  font-family: Georgia, serif;
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.resource-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.resource-card .contact {
+  color: var(--text);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.resource-card a {
+  color: var(--green);
+  font-weight: bold;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.resource-card a:hover {
+  text-decoration: underline;
+}
+
+.notice {
+  background: var(--light);
+  border-left: 4px solid var(--sage);
+  padding: 18px;
+  margin-top: 25px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+footer {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+}
+
+footer p {
+  font-size: 13px;
+  color: #dce5db;
+  margin-top: 8px;
+}
+
+footer a {
+  color: white;
+}
+
+@media(max-width: 650px) {
+  .nav {
+    justify-content: center;
+  }
+
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+
+  nav {
+    justify-content: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="logo">Georgia Pathways</a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="resources.html">Resources</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#how">How It Works</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Your Community. Your Resources.</div>
+  <h1>Local Help Starts Here.</h1>
+  <p>
+    Explore organizations and assistance programs serving
+    Hall and Forsyth Counties. Find contact information
+    and connect directly with local providers.
+  </p>
+</section>
+
+<main>
+
+<!-- HALL COUNTY -->
+
+<section class="county-section">
+
+  <div class="county-heading">
+    <h2>Hall County</h2>
+    <p>Serving Gainesville, Oakwood and surrounding communities.</p>
+  </div>
+
+  <h3 class="category-title">Housing & Homelessness</h3>
+
+  <div class="resource-grid">
+
+    <article class="resource-card">
+      <h3>Ninth District Opportunity</h3>
+      <p>
+        Community resource coordination, housing advocacy,
+        homelessness outreach, and potential rent and
+        utility assistance.
+      </p>
+      <div class="contact">
+        615 Oak Street, Suite C<br>
+        Gainesville, GA 30501<br>
+        Phone: 770-534-8826
+      </div>
+      <a href="https://www.ndo.org/area/hall/" target="_blank">
+        Visit Organization Website →
+      </a>
+    </article>
+
+    <article class="resource-card">
+      <h3>Family Promise of Hall County</h3>
+      <p>
+        Family-focused housing and homelessness support.
+        Contact the organization for current program
+        availability and intake requirements.
+      </p>
+      <a href="https://familypromisehall.org/" target="_blank">
+        Visit Organization Website →
+      </a>
+    </article>
+
+    <article class="resource-card">
+      <h3>Good News at Noon</h3>
+      <p>
+        Outreach services, meals, clothing, hygiene supplies,
+        showers, food pantry services and transitional
+        shelter support.
+      </p>
+      <div class="contact">
+        884 Dorsey Street<br>
+        Gainesville, GA 30501<br>
+        Phone: 770-503-1366
+      </div>
+      <a href="https://www.unitedwayhallcounty.org/housing"
+         target="_blank">
+        View Housing Information →
+      </a>
+    </article>
+
+  </div>
+
+  <h3 class="category-title">Community & Basic Needs</h3>
+
+  <div class="resource-grid">
+
+    <article class="resource-card">
+      <h3>United Way of Hall County</h3>
+      <p>
+        The Compass Center provides guidance, case
+        management and connections to local assistance,
+        employment and stability programs.
+      </p>
+      <div class="contact">
+        527 Oak Street<br>
+        Gainesville, GA 30501<br>
+        Phone: 770-536-1121
+      </div>
+      <a href="https://www.unitedwayhallcounty.org/"
+         target="_blank">
+        Visit Organization Website →
+      </a>
+    </article>
+
+    <article class="resource-card">
+      <h3>Hall County Basic Needs</h3>
+      <p>
+        Explore community food assistance, housing support,
+        transportation resources and other basic needs.
+      </p>
+      <a href="https://www.unitedwayhallcounty.org/basicneeds"
+         target="_blank">
+        Explore Basic Needs Resources →
+      </a>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- FORSYTH COUNTY -->
+
+<section class="county-section">
+
+  <div class="county-heading">
+    <h2>Forsyth County</h2>
+    <p>Serving Cumming and surrounding communities.</p>
+  </div>
+
+  <h3 class="category-title">Housing & Homelessness</h3>
+
+  <div class="resource-grid">
+
+    <article class="resource-card">
+      <h3>Ninth District Opportunity</h3>
+      <p>
+        Community resource coordination, housing support,
+        homelessness outreach and potential assistance
+        with rent and utilities.
+      </p>
+      <div class="contact">
+        133 Samaritan Drive, Suite 101<br>
+        Cumming, GA 30040<br>
+        Phone: 770-889-9420
+      </div>
+      <a href="https://www.ndo.org/area/forsyth/"
+         target="_blank">
+        Visit Organization Website →
+      </a>
+    </article>
+
+    <article class="resource-card">
+      <h3>Family Promise of Forsyth County</h3>
+      <p>
+        Family housing support, homelessness prevention,
+        rental and deposit assistance programs,
+        resource navigation and case management.
+      </p>
+      <div class="contact">
+        127 Samaritan Drive<br>
+        Cumming, GA 30040<br>
+        Phone: 678-476-4657
+      </div>
+      <a href="https://www.fpforsyth.org/"
+         target="_blank">
+        Visit Organization Website →
+      </a>
+    </article>
+
+    <article class="resource-card">
+      <h3>The Place</h3>
+      <p>
+        Short-term financial assistance for eligible
+        families with children and senior households.
+        Assistance may include partial rent and
+        utility payments.
+      </p>
+      <div class="contact">
+        Contact the organization for current intake
+        requirements and availability.
+      </div>
+      <a href="https://www.theplacega.org/financial-assistance"
+         target="_blank">
+        Request Financial Assistance →
+      </a>
+    </article>
+
+  </div>
+
+  <h3 class="category-title">Community & Basic Needs</h3>
+
+  <div class="resource-grid">
+
+    <article class="resource-card">
+      <h3>Family Promise Community Services</h3>
+      <p>
+        Community resource connections, life skills
+        training, family support and housing stability
+        assistance.
+      </p>
+      <a href="https://www.fpforsyth.org/community-based-services"
+         target="_blank">
+        Explore Community Services →
+      </a>
+    </article>
+
+  </div>
+
+</section>
+
+<!-- STATEWIDE RESOURCE -->
+
+<section class="county-section">
+
+  <div class="county-heading">
+    <h2>Georgia Statewide Resources</h2>
+    <p>Additional assistance for residents of both counties.</p>
+  </div>
+
+  <div class="resource-grid">
+
+    <article class="resource-card">
+      <h3>Georgia Department of Community Affairs</h3>
+      <p>
+        Statewide homelessness assistance information,
+        coordinated entry contacts and housing resources.
+      </p>
+      <a href="https://dca.georgia.gov/affordable-housing/homelessness-assistance"
+         target="_blank">
+        Explore Georgia Housing Assistance →
+      </a>
+    </article>
+
+    <article class="resource-card">
+      <h3>Georgia 211</h3>
+      <p>
+        Find referrals for community services,
+        housing assistance, food, utilities and
+        other essential needs.
+      </p>
+      <a href="https://www.211online.unitedwayatlanta.org/"
+         target="_blank">
+        Visit 211 Resource Directory →
+      </a>
+    </article>
+
+  </div>
+
+</section>
+
+<div class="notice">
+  <strong>Important:</strong>
+  Georgia Pathways is an independent community
+  resource directory, not a government agency or
+  service provider. Listing an organization does not
+  guarantee assistance or eligibility. Programs,
+  funding, appointments and availability can change.
+  Contact each organization directly before traveling
+  or submitting an application.
+</div>
+
+</main>
+
+<footer>
+  <div style="font-family:Georgia,serif;font-size:24px;">
+    Georgia Pathways
+  </div>
+
+  <p>Connecting Communities. Creating Pathways. Building Stability.</p>
+  <p>Serving Hall County & Forsyth County, Georgia.</p>
+  <p>© 2026 Georgia Pathways</p>
+</footer>
+
+</body>
+</html>
