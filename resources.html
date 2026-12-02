@@ -2,498 +2,590 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Help | Georgia Pathways</title>
+  <style>
+    :root {
+      --green: #315b49;
+      --dark: #203d32;
+      --sage: #e7eee7;
+      --cream: #faf8f1;
+      --gold: #c49b58;
+      --text: #303b34;
+      --muted: #68746c;
+      --white: #ffffff;
+    }
 
-<title>Local Resources | Georgia Pathways</title>
+    * { box-sizing: border-box; }
 
-<style>
-:root {
-  --green: #294d3d;
-  --sage: #829b86;
-  --light: #eaf0e9;
-  --cream: #faf9f5;
-  --white: #fff;
-  --text: #343d37;
-  --muted: #747e76;
-}
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+    header {
+      background: var(--white);
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid #e5e8e1;
+    }
 
-body {
-  font-family: Arial, sans-serif;
-  background: var(--cream);
-  color: var(--text);
-  line-height: 1.6;
-}
+    .logo {
+      color: var(--green);
+      font-size: 23px;
+      font-weight: bold;
+      text-decoration: none;
+    }
 
-header {
-  background: white;
-  border-bottom: 1px solid #e7e9e4;
-}
+    nav { display: flex; gap: 20px; flex-wrap: wrap; }
 
-.nav {
-  max-width: 1100px;
-  margin: auto;
-  padding: 20px 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
 
-.logo {
-  color: var(--green);
-  font-family: Georgia, serif;
-  font-size: 25px;
-  font-weight: bold;
-  text-decoration: none;
-}
+    nav a:hover { color: var(--gold); }
 
-nav {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
+    .hero {
+      background: var(--green);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
 
-nav a {
-  color: var(--green);
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-}
+    .hero h1 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin: 0 0 12px;
+    }
 
-.hero {
-  background: var(--light);
-  text-align: center;
-  padding: 65px 20px;
-}
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      font-size: 17px;
+      color: #edf2ed;
+    }
 
-.eyebrow {
-  color: var(--sage);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 12px;
-  font-weight: bold;
-}
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 45px 20px 70px;
+    }
 
-.hero h1 {
-  color: var(--green);
-  font-family: Georgia, serif;
-  font-size: clamp(35px, 5vw, 48px);
-  margin: 12px 0;
-}
+    .section-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
 
-.hero p {
-  color: var(--muted);
-  max-width: 650px;
-  margin: auto;
-}
+    .section-heading h2 {
+      color: var(--dark);
+      font-size: 29px;
+      margin-bottom: 8px;
+    }
 
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 55px 22px;
-}
+    .section-heading p {
+      color: var(--muted);
+      margin: 0;
+    }
 
-.county-section {
-  margin-bottom: 65px;
-}
+    .finder {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 5px 22px #263c3010;
+      max-width: 760px;
+      margin: auto;
+    }
 
-.county-heading {
-  border-bottom: 2px solid #dce5db;
-  padding-bottom: 15px;
-  margin-bottom: 25px;
-}
+    .field { margin-bottom: 23px; }
 
-.county-heading h2 {
-  color: var(--green);
-  font-family: Georgia, serif;
-  font-size: 32px;
-}
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: var(--dark);
+    }
 
-.county-heading p {
-  color: var(--muted);
-  font-size: 14px;
-}
+    select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccd5cc;
+      border-radius: 8px;
+      background: white;
+      color: var(--text);
+      font-size: 16px;
+    }
 
-.category-title {
-  color: var(--sage);
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin: 28px 0 15px;
-}
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 14px 24px;
+      background: var(--green);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
 
-.resource-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-}
+    button:hover { background: var(--dark); }
 
-.resource-card {
-  background: white;
-  border: 1px solid #e7eae4;
-  border-radius: 9px;
-  padding: 24px;
-}
+    .results {
+      margin-top: 40px;
+      display: none;
+    }
 
-.resource-card h3 {
-  color: var(--green);
-  font-family: Georgia, serif;
-  font-size: 21px;
-  margin-bottom: 8px;
-}
+    .results h2 {
+      text-align: center;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
 
-.resource-card p {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 12px;
-}
+    .results-intro {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 25px;
+    }
 
-.resource-card .contact {
-  color: var(--text);
-  font-size: 13px;
-  margin-bottom: 14px;
-}
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
 
-.resource-card a {
-  color: var(--green);
-  font-weight: bold;
-  font-size: 14px;
-  text-decoration: none;
-}
+    .resource-card {
+      background: white;
+      border: 1px solid #e2e8e0;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 3px 12px #263c3009;
+    }
 
-.resource-card a:hover {
-  text-decoration: underline;
-}
+    .resource-card h3 {
+      color: var(--green);
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
 
-.notice {
-  background: var(--light);
-  border-left: 4px solid var(--sage);
-  padding: 18px;
-  margin-top: 25px;
-  border-radius: 4px;
-  font-size: 14px;
-}
+    .resource-card p { margin: 7px 0; }
 
-footer {
-  background: var(--green);
-  color: white;
-  text-align: center;
-  padding: 35px 20px;
-}
+    .resource-card a {
+      color: var(--green);
+      font-weight: bold;
+      overflow-wrap: anywhere;
+    }
 
-footer p {
-  font-size: 13px;
-  color: #dce5db;
-  margin-top: 8px;
-}
+    .tag {
+      display: inline-block;
+      background: var(--sage);
+      color: var(--dark);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
 
-footer a {
-  color: white;
-}
+    .no-results {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      text-align: center;
+    }
 
-@media(max-width: 650px) {
-  .nav {
-    justify-content: center;
-  }
+    .directory {
+      margin-top: 65px;
+    }
 
-  .resource-grid {
-    grid-template-columns: 1fr;
-  }
+    .directory h2 {
+      color: var(--dark);
+      text-align: center;
+      margin-bottom: 25px;
+    }
 
-  nav {
-    justify-content: center;
-  }
-}
-</style>
+    .county-section { margin-bottom: 35px; }
+
+    .county-section h3 {
+      color: var(--green);
+      border-bottom: 2px solid #dce5dc;
+      padding-bottom: 8px;
+    }
+
+    .directory-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .directory-item {
+      background: white;
+      border-radius: 10px;
+      padding: 17px;
+      border: 1px solid #e6eae4;
+    }
+
+    .directory-item strong { color: var(--dark); }
+
+    .directory-item a {
+      color: var(--green);
+      overflow-wrap: anywhere;
+    }
+
+    .notice {
+      background: #f0eee5;
+      border-left: 4px solid var(--gold);
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 30px;
+      font-size: 14px;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 14px;
+    }
+
+    footer a { color: white; }
+
+    @media (max-width: 600px) {
+      header { justify-content: center; }
+      nav { justify-content: center; gap: 13px; }
+      .finder { padding: 22px 17px; }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-  <div class="nav">
-    <a href="index.html" class="logo">Georgia Pathways</a>
-
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="resources.html">Resources</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#how">How It Works</a>
-    </nav>
-  </div>
+  <a class="logo" href="index.html">Georgia Pathways</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="resources.html">Find Resources</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#how">How It Works</a>
+  </nav>
 </header>
 
 <section class="hero">
-  <div class="eyebrow">Your Community. Your Resources.</div>
-  <h1>Local Help Starts Here.</h1>
-  <p>
-    Explore organizations and assistance programs serving
-    Hall and Forsyth Counties. Find contact information
-    and connect directly with local providers.
-  </p>
+  <h1>Let's Find Your Next Step.</h1>
+  <p>You don't have to figure everything out alone. Tell us a little about what you need, and we'll help point you toward resources in your community.</p>
 </section>
 
 <main>
 
-<!-- HALL COUNTY -->
+  <section class="section-heading">
+    <h2>Personalized Assistance Finder</h2>
+    <p>Answer three quick questions to find resources that may fit your situation.</p>
+  </section>
 
-<section class="county-section">
+  <section class="finder">
+    <form id="finderForm">
 
-  <div class="county-heading">
-    <h2>Hall County</h2>
-    <p>Serving Gainesville, Oakwood and surrounding communities.</p>
-  </div>
-
-  <h3 class="category-title">Housing & Homelessness</h3>
-
-  <div class="resource-grid">
-
-    <article class="resource-card">
-      <h3>Ninth District Opportunity</h3>
-      <p>
-        Community resource coordination, housing advocacy,
-        homelessness outreach, and potential rent and
-        utility assistance.
-      </p>
-      <div class="contact">
-        615 Oak Street, Suite C<br>
-        Gainesville, GA 30501<br>
-        Phone: 770-534-8826
+      <div class="field">
+        <label for="county">1. Which county do you live in?</label>
+        <select id="county" required>
+          <option value="">Select your county</option>
+          <option value="hall">Hall County (Gainesville)</option>
+          <option value="forsyth">Forsyth County (Cumming)</option>
+        </select>
       </div>
-      <a href="https://www.ndo.org/area/hall/" target="_blank">
-        Visit Organization Website →
-      </a>
-    </article>
 
-    <article class="resource-card">
-      <h3>Family Promise of Hall County</h3>
-      <p>
-        Family-focused housing and homelessness support.
-        Contact the organization for current program
-        availability and intake requirements.
-      </p>
-      <a href="https://familypromisehall.org/" target="_blank">
-        Visit Organization Website →
-      </a>
-    </article>
-
-    <article class="resource-card">
-      <h3>Good News at Noon</h3>
-      <p>
-        Outreach services, meals, clothing, hygiene supplies,
-        showers, food pantry services and transitional
-        shelter support.
-      </p>
-      <div class="contact">
-        884 Dorsey Street<br>
-        Gainesville, GA 30501<br>
-        Phone: 770-503-1366
+      <div class="field">
+        <label for="need">2. What kind of help are you looking for?</label>
+        <select id="need" required>
+          <option value="">Select the help you need</option>
+          <option value="housing">Housing or emergency shelter</option>
+          <option value="rent">Rent or utility assistance</option>
+          <option value="food">Food or basic necessities</option>
+          <option value="family">Help for families with children</option>
+          <option value="multiple">Several needs or help figuring out where to start</option>
+        </select>
       </div>
-      <a href="https://www.unitedwayhallcounty.org/housing"
-         target="_blank">
-        View Housing Information →
-      </a>
-    </article>
 
-  </div>
-
-  <h3 class="category-title">Community & Basic Needs</h3>
-
-  <div class="resource-grid">
-
-    <article class="resource-card">
-      <h3>United Way of Hall County</h3>
-      <p>
-        The Compass Center provides guidance, case
-        management and connections to local assistance,
-        employment and stability programs.
-      </p>
-      <div class="contact">
-        527 Oak Street<br>
-        Gainesville, GA 30501<br>
-        Phone: 770-536-1121
+      <div class="field">
+        <label for="situation">3. Which best describes your current situation?</label>
+        <select id="situation" required>
+          <option value="">Select your situation</option>
+          <option value="homeless">I don't currently have stable housing</option>
+          <option value="risk">I'm worried I may lose my housing</option>
+          <option value="housed">I have housing but need financial or basic-needs help</option>
+          <option value="unsure">I'm not sure where to start</option>
+        </select>
       </div>
-      <a href="https://www.unitedwayhallcounty.org/"
-         target="_blank">
-        Visit Organization Website →
-      </a>
-    </article>
 
-    <article class="resource-card">
-      <h3>Hall County Basic Needs</h3>
-      <p>
-        Explore community food assistance, housing support,
-        transportation resources and other basic needs.
-      </p>
-      <a href="https://www.unitedwayhallcounty.org/basicneeds"
-         target="_blank">
-        Explore Basic Needs Resources →
-      </a>
-    </article>
+      <button type="submit">Find My Potential Resources</button>
+    </form>
+  </section>
 
-  </div>
+  <section class="results" id="results" aria-live="polite">
+    <h2>Your Potential Pathways</h2>
+    <p class="results-intro">Based on your answers, these organizations may be a useful place to start.</p>
+    <div class="resource-grid" id="resourceResults"></div>
+  </section>
 
-</section>
+  <section class="directory">
+    <h2>Browse All Community Resources</h2>
 
-<!-- FORSYTH COUNTY -->
+    <div class="county-section">
+      <h3>Hall County – Gainesville</h3>
+      <div class="directory-list">
 
-<section class="county-section">
+        <div class="directory-item">
+          <strong>Ninth District Opportunity</strong>
+          <p>Housing programs, rent and utility assistance, community support and housing advocacy.</p>
+          <p>Phone: 770-534-8826</p>
+          <a href="https://www.ndo.org/area/hall/" target="_blank" rel="noopener">Visit website</a>
+        </div>
 
-  <div class="county-heading">
-    <h2>Forsyth County</h2>
-    <p>Serving Cumming and surrounding communities.</p>
-  </div>
+        <div class="directory-item">
+          <strong>Family Promise of Hall County</strong>
+          <p>Family shelter, case management, food, diapers and support for families experiencing homelessness.</p>
+          <p>Phone: 770-535-0786</p>
+          <a href="https://www.familypromisehall.org/get-help" target="_blank" rel="noopener">Request help</a>
+        </div>
 
-  <h3 class="category-title">Housing & Homelessness</h3>
+        <div class="directory-item">
+          <strong>Good News at Noon</strong>
+          <p>Meals, outreach services, showers and housing-related support.</p>
+          <p>Phone: 770-503-1366</p>
+          <a href="https://goodnewsatnoon.org/" target="_blank" rel="noopener">Visit website</a>
+        </div>
 
-  <div class="resource-grid">
+        <div class="directory-item">
+          <strong>United Way of Hall County</strong>
+          <p>Community resource connections and help finding local services.</p>
+          <p>Phone: 770-536-1121</p>
+          <a href="https://www.unitedwayhallcounty.org/basicneeds" target="_blank" rel="noopener">Explore basic-needs resources</a>
+        </div>
 
-    <article class="resource-card">
-      <h3>Ninth District Opportunity</h3>
-      <p>
-        Community resource coordination, housing support,
-        homelessness outreach and potential assistance
-        with rent and utilities.
-      </p>
-      <div class="contact">
-        133 Samaritan Drive, Suite 101<br>
-        Cumming, GA 30040<br>
-        Phone: 770-889-9420
       </div>
-      <a href="https://www.ndo.org/area/forsyth/"
-         target="_blank">
-        Visit Organization Website →
-      </a>
-    </article>
+    </div>
 
-    <article class="resource-card">
-      <h3>Family Promise of Forsyth County</h3>
-      <p>
-        Family housing support, homelessness prevention,
-        rental and deposit assistance programs,
-        resource navigation and case management.
-      </p>
-      <div class="contact">
-        127 Samaritan Drive<br>
-        Cumming, GA 30040<br>
-        Phone: 678-476-4657
+    <div class="county-section">
+      <h3>Forsyth County – Cumming</h3>
+      <div class="directory-list">
+
+        <div class="directory-item">
+          <strong>Ninth District Opportunity</strong>
+          <p>Community resource coordination, housing advocacy and assistance programs for eligible households.</p>
+          <p>Forsyth County service area</p>
+          <a href="https://www.ndo.org/services/housing-programs/" target="_blank" rel="noopener">Explore housing programs</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Family Promise of Forsyth County</strong>
+          <p>Family support, housing instability services, prevention assistance and case management.</p>
+          <p>Phone: 678-476-4657</p>
+          <a href="https://www.fpforsyth.org/community-based-services" target="_blank" rel="noopener">Explore services</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>The Place</strong>
+          <p>Short-term financial assistance for eligible families with children and senior households, including rent and utilities.</p>
+          <a href="https://www.theplacega.org/financial-assistance/" target="_blank" rel="noopener">Request assistance</a>
+        </div>
+
       </div>
-      <a href="https://www.fpforsyth.org/"
-         target="_blank">
-        Visit Organization Website →
-      </a>
-    </article>
+    </div>
 
-    <article class="resource-card">
-      <h3>The Place</h3>
-      <p>
-        Short-term financial assistance for eligible
-        families with children and senior households.
-        Assistance may include partial rent and
-        utility payments.
-      </p>
-      <div class="contact">
-        Contact the organization for current intake
-        requirements and availability.
+    <div class="county-section">
+      <h3>Georgia – Statewide Support</h3>
+      <div class="directory-list">
+
+        <div class="directory-item">
+          <strong>Georgia Department of Community Affairs</strong>
+          <p>Information about homelessness assistance, housing programs and local Continuum of Care contacts.</p>
+          <a href="https://dca.georgia.gov/affordable-housing/homelessness-assistance" target="_blank" rel="noopener">Explore housing assistance</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Georgia 211</strong>
+          <p>Information and referrals for housing, food, utilities, transportation and other community services.</p>
+          <a href="https://www.211.org/" target="_blank" rel="noopener">Find help through 211</a>
+        </div>
+
       </div>
-      <a href="https://www.theplacega.org/financial-assistance"
-         target="_blank">
-        Request Financial Assistance →
-      </a>
-    </article>
+    </div>
+  </section>
 
+  <div class="notice">
+    <strong>Important:</strong> Georgia Pathways is an independent resource guide, not a government agency or service provider. A listing or match does not guarantee assistance or eligibility. Programs may have waiting lists, funding limits, service-area restrictions and application requirements. Contact each organization directly to confirm current availability.
   </div>
-
-  <h3 class="category-title">Community & Basic Needs</h3>
-
-  <div class="resource-grid">
-
-    <article class="resource-card">
-      <h3>Family Promise Community Services</h3>
-      <p>
-        Community resource connections, life skills
-        training, family support and housing stability
-        assistance.
-      </p>
-      <a href="https://www.fpforsyth.org/community-based-services"
-         target="_blank">
-        Explore Community Services →
-      </a>
-    </article>
-
-  </div>
-
-</section>
-
-<!-- STATEWIDE RESOURCE -->
-
-<section class="county-section">
-
-  <div class="county-heading">
-    <h2>Georgia Statewide Resources</h2>
-    <p>Additional assistance for residents of both counties.</p>
-  </div>
-
-  <div class="resource-grid">
-
-    <article class="resource-card">
-      <h3>Georgia Department of Community Affairs</h3>
-      <p>
-        Statewide homelessness assistance information,
-        coordinated entry contacts and housing resources.
-      </p>
-      <a href="https://dca.georgia.gov/affordable-housing/homelessness-assistance"
-         target="_blank">
-        Explore Georgia Housing Assistance →
-      </a>
-    </article>
-
-    <article class="resource-card">
-      <h3>Georgia 211</h3>
-      <p>
-        Find referrals for community services,
-        housing assistance, food, utilities and
-        other essential needs.
-      </p>
-      <a href="https://www.211online.unitedwayatlanta.org/"
-         target="_blank">
-        Visit 211 Resource Directory →
-      </a>
-    </article>
-
-  </div>
-
-</section>
-
-<div class="notice">
-  <strong>Important:</strong>
-  Georgia Pathways is an independent community
-  resource directory, not a government agency or
-  service provider. Listing an organization does not
-  guarantee assistance or eligibility. Programs,
-  funding, appointments and availability can change.
-  Contact each organization directly before traveling
-  or submitting an application.
-</div>
 
 </main>
 
 <footer>
-  <div style="font-family:Georgia,serif;font-size:24px;">
-    Georgia Pathways
-  </div>
-
-  <p>Connecting Communities. Creating Pathways. Building Stability.</p>
-  <p>Serving Hall County & Forsyth County, Georgia.</p>
-  <p>© 2026 Georgia Pathways</p>
+  <p><strong>Georgia Pathways</strong></p>
+  <p>Find Help. Find Hope. Find Home.</p>
+  <p>Connecting Hall and Forsyth County residents with community resources.</p>
 </footer>
+
+<script>
+  const resources = [
+    {
+      name: "Ninth District Opportunity – Hall County",
+      county: ["hall"],
+      needs: ["housing", "rent", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Housing programs, rent and utility assistance, housing advocacy and community resource coordination.",
+      phone: "770-534-8826",
+      link: "https://www.ndo.org/area/hall/",
+      linkText: "Hall County information"
+    },
+    {
+      name: "Family Promise of Hall County",
+      county: ["hall"],
+      needs: ["housing", "family", "multiple"],
+      situations: ["homeless", "risk", "unsure"],
+      description: "Family shelter, personalized case management, food, diapers and support for families with children.",
+      phone: "770-535-0786",
+      link: "https://www.familypromisehall.org/get-help",
+      linkText: "Request help"
+    },
+    {
+      name: "Good News at Noon",
+      county: ["hall"],
+      needs: ["housing", "food", "multiple"],
+      situations: ["homeless", "risk", "unsure"],
+      description: "Meals, showers, outreach services and housing-related support.",
+      phone: "770-503-1366",
+      link: "https://goodnewsatnoon.org/",
+      linkText: "Visit website"
+    },
+    {
+      name: "United Way of Hall County",
+      county: ["hall"],
+      needs: ["housing", "rent", "food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "A local connection point for basic-needs services and community resources.",
+      phone: "770-536-1121",
+      link: "https://www.unitedwayhallcounty.org/basicneeds",
+      linkText: "Explore resources"
+    },
+    {
+      name: "Ninth District Opportunity – Forsyth County",
+      county: ["forsyth"],
+      needs: ["housing", "rent", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Housing programs, housing advocacy and community resource coordination. Contact the organization to confirm local intake details.",
+      phone: "1-800-822-0179, extension 2026",
+      link: "https://www.ndo.org/services/housing-programs/",
+      linkText: "Explore housing programs"
+    },
+    {
+      name: "Family Promise of Forsyth County",
+      county: ["forsyth"],
+      needs: ["housing", "rent", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Family support, housing instability services, prevention assistance and case management.",
+      phone: "678-476-4657",
+      link: "https://www.fpforsyth.org/community-based-services",
+      linkText: "Explore services"
+    },
+    {
+      name: "The Place",
+      county: ["forsyth"],
+      needs: ["rent", "food", "family", "multiple"],
+      situations: ["risk", "housed", "unsure"],
+      description: "Short-term financial assistance may be available for eligible families with children and senior households.",
+      phone: "Contact The Place through its website.",
+      link: "https://www.theplacega.org/financial-assistance/",
+      linkText: "Request assistance"
+    },
+    {
+      name: "Georgia Department of Community Affairs",
+      county: ["hall", "forsyth"],
+      needs: ["housing", "rent", "multiple"],
+      situations: ["homeless", "risk", "unsure"],
+      description: "Statewide information about homelessness assistance and local housing service networks.",
+      phone: "Georgia Balance of State hotline: 1-844-249-8367",
+      link: "https://dca.georgia.gov/affordable-housing/homelessness-assistance",
+      linkText: "Explore housing assistance"
+    },
+    {
+      name: "Georgia 211",
+      county: ["hall", "forsyth"],
+      needs: ["housing", "rent", "food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Find referrals for housing, food, utilities, transportation and other local support.",
+      phone: "Visit the 211 website for contact options.",
+      link: "https://www.211.org/",
+      linkText: "Find community help"
+    }
+  ];
+
+  document.getElementById("finderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const county = document.getElementById("county").value;
+    const need = document.getElementById("need").value;
+    const situation = document.getElementById("situation").value;
+
+    const matches = resources.filter(resource =>
+      resource.county.includes(county) &&
+      resource.needs.includes(need) &&
+      resource.situations.includes(situation)
+    );
+
+    const resultsSection = document.getElementById("results");
+    const resultsContainer = document.getElementById("resourceResults");
+
+    resultsContainer.innerHTML = "";
+
+    if (matches.length === 0) {
+      resultsContainer.innerHTML = `
+        <div class="no-results">
+          <h3>Let's try another route.</h3>
+          <p>We don't have a direct match for those answers yet. Try selecting "Several needs or help figuring out where to start," or contact Georgia 211 for additional referrals.</p>
+          <p><a href="https://www.211.org/" target="_blank" rel="noopener">Visit Georgia 211</a></p>
+        </div>
+      `;
+    } else {
+      matches.forEach(resource => {
+        const card = document.createElement("article");
+        card.className = "resource-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = resource.name;
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "Potential pathway";
+
+        const description = document.createElement("p");
+        description.textContent = resource.description;
+
+        const phone = document.createElement("p");
+        phone.textContent = "Phone: " + resource.phone;
+
+        const link = document.createElement("a");
+        link.href = resource.link;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = resource.linkText;
+
+        card.append(tag, heading, description, phone, link);
+        resultsContainer.appendChild(card);
+      });
+    }
+
+    resultsSection.style.display = "block";
+    resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+</script>
 
 </body>
 </html>
