@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,9 +24,7 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: Arial, Helvetica, sans-serif;
@@ -83,9 +82,7 @@ nav a {
   font-weight: 600;
 }
 
-nav a:hover {
-  color: var(--sage);
-}
+nav a:hover { color: var(--sage); }
 
 .hero {
   background: linear-gradient(120deg, #eaf0e9, #f6f5ee);
@@ -143,37 +140,43 @@ nav a:hover {
   transform: translateY(-2px);
 }
 
+.county-heading {
+  margin-top: 30px;
+  margin-bottom: 12px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: bold;
+}
+
 .counties {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
-  margin-top: 28px;
 }
 
-.counties a {
+.county-button {
   display: inline-block;
   background: white;
   color: var(--green);
-  padding: 8px 17px;
+  border: 2px solid var(--green);
   border-radius: 30px;
-  font-size: 13px;
-  border: 1px solid #dce5db;
+  padding: 12px 25px;
+  font-size: 15px;
+  font-weight: bold;
   text-decoration: none;
+  cursor: pointer;
   transition: 0.2s;
 }
 
-.counties a:hover,
-.counties a:focus-visible {
+.county-button:hover,
+.county-button:focus {
   background: var(--green);
   color: white;
-  border-color: var(--green);
-  outline: none;
+  transform: translateY(-2px);
 }
 
-section {
-  padding: 75px 24px;
-}
+section { padding: 75px 24px; }
 
 .section-container {
   max-width: 1120px;
@@ -213,9 +216,7 @@ section {
   outline: none;
 }
 
-.search-area input:focus {
-  border-color: var(--sage);
-}
+.search-area input:focus { border-color: var(--sage); }
 
 .resource-grid {
   display: grid;
@@ -259,9 +260,7 @@ section {
   text-align: center;
 }
 
-.mission .section-container {
-  max-width: 760px;
-}
+.mission .section-container { max-width: 760px; }
 
 .mission h2 {
   font-family: Georgia, serif;
@@ -274,13 +273,9 @@ section {
   font-size: 16px;
 }
 
-.mission .eyebrow {
-  color: #c6d5c7;
-}
+.mission .eyebrow { color: #c6d5c7; }
 
-.how-it-works {
-  background: white;
-}
+.how-it-works { background: white; }
 
 .steps {
   display: grid;
@@ -327,37 +322,16 @@ footer p {
 }
 
 @media (max-width: 800px) {
-  .resource-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .resource-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 600px) {
-  .nav-container {
-    flex-direction: column;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 14px;
-  }
-
-  nav a {
-    font-size: 12px;
-  }
-
-  .hero {
-    padding: 65px 20px;
-  }
-
-  .resource-grid,
-  .steps {
-    grid-template-columns: 1fr;
-  }
-
-  section {
-    padding: 55px 20px;
-  }
+  .nav-container { flex-direction: column; }
+  nav { justify-content: center; gap: 14px; }
+  nav a { font-size: 12px; }
+  .hero { padding: 65px 20px; }
+  .resource-grid, .steps { grid-template-columns: 1fr; }
+  section { padding: 55px 20px; }
 }
 </style>
 </head>
@@ -399,9 +373,16 @@ footer p {
       Explore Available Resources
     </a>
 
+    <p class="county-heading">Choose Your County</p>
+
     <div class="counties">
-      <a href="resources.html#finderForm">Hall County</a>
-      <a href="resources.html#finderForm">Forsyth County</a>
+      <a class="county-button" href="./resources.html?county=hall#finderForm">
+        Hall County
+      </a>
+
+      <a class="county-button" href="./resources.html?county=forsyth#finderForm">
+        Forsyth County
+      </a>
     </div>
   </div>
 </section>
@@ -503,7 +484,6 @@ footer p {
 
 <section class="how-it-works" id="how">
   <div class="section-container">
-
     <div class="section-heading">
       <div class="eyebrow">A Simpler Way to Find Help</div>
       <h2>How Georgia Pathways Works</h2>
@@ -511,7 +491,6 @@ footer p {
     </div>
 
     <div class="steps">
-
       <div class="step">
         <div class="step-number">1</div>
         <h3>Tell Us What You Need</h3>
@@ -529,7 +508,6 @@ footer p {
         <h3>Take Your Next Step</h3>
         <p>Find contact information and learn how to reach out for assistance.</p>
       </div>
-
     </div>
   </div>
 </section>
