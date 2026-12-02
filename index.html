@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Georgia Pathways | Find Help. Find Hope. Find Home.</title>
-<meta name="description" content="A community resource navigator connecting residents of Hall and Forsyth Counties, Georgia, with housing, assistance and support.">
+<meta name="description" content="Connect with housing, food, financial assistance and community resources throughout Hall and Forsyth Counties, Georgia.">
 
 <style>
 :root {
@@ -16,7 +16,6 @@
   --white: #ffffff;
   --text: #343d37;
   --muted: #747e76;
-  --gold: #c6a76b;
 }
 
 * {
@@ -31,13 +30,13 @@ html {
 
 body {
   font-family: Arial, Helvetica, sans-serif;
-  background: var(--cream);
-  color: var(--text);
   line-height: 1.6;
+  color: var(--text);
+  background: var(--cream);
 }
 
 header {
-  background: var(--white);
+  background: white;
   border-bottom: 1px solid #e7e9e4;
   position: sticky;
   top: 0;
@@ -75,6 +74,7 @@ nav {
   display: flex;
   gap: 25px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 nav a {
@@ -205,7 +205,6 @@ section {
 
 .search-area input:focus {
   border-color: var(--sage);
-  box-shadow: 0 0 0 3px #829b8620;
 }
 
 .resource-grid {
@@ -242,13 +241,6 @@ section {
 .resource-card p {
   color: var(--muted);
   font-size: 14px;
-}
-
-.no-results {
-  display: none;
-  text-align: center;
-  padding: 25px;
-  color: var(--muted);
 }
 
 .mission {
@@ -324,18 +316,9 @@ footer p {
   margin-top: 8px;
 }
 
-footer .footer-logo {
-  font-family: Georgia, serif;
-  font-size: 24px;
-}
-
 @media (max-width: 800px) {
   .resource-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  nav {
-    gap: 12px;
   }
 }
 
@@ -345,8 +328,8 @@ footer .footer-logo {
   }
 
   nav {
-    flex-wrap: wrap;
     justify-content: center;
+    gap: 14px;
   }
 
   nav a {
@@ -373,14 +356,14 @@ footer .footer-logo {
 
 <header>
   <div class="nav-container">
-    <a href="#" class="logo">
+    <a href="index.html" class="logo">
       Georgia Pathways
       <span>Find Help. Find Hope. Find Home.</span>
     </a>
 
     <nav>
-      <a href="#home">Home</a>
-      <a href="#resources">Find Resources</a>
+      <a href="index.html">Home</a>
+      <a href="resources.html">Find Resources</a>
       <a href="#about">About Us</a>
       <a href="#how">How It Works</a>
     </nav>
@@ -402,7 +385,7 @@ footer .footer-logo {
       throughout Hall and Forsyth Counties.
     </p>
 
-    <a href="#resources" class="primary-button">
+    <a href="resources.html" class="primary-button">
       Explore Available Resources
     </a>
 
@@ -436,65 +419,61 @@ footer .footer-logo {
 
     <div class="resource-grid" id="resourceGrid">
 
-      <article class="resource-card" data-search="housing affordable apartments rent">
+      <article class="resource-card">
         <div class="card-icon">🏠</div>
         <h3>Housing Assistance</h3>
         <p>Explore affordable housing, rental assistance, housing programs and placement resources.</p>
       </article>
 
-      <article class="resource-card" data-search="homeless shelter emergency housing">
+      <article class="resource-card">
         <div class="card-icon">🛏️</div>
         <h3>Homelessness Support</h3>
         <p>Find emergency shelter options, outreach services and support for individuals experiencing homelessness.</p>
       </article>
 
-      <article class="resource-card" data-search="rent eviction utility electricity water bills">
+      <article class="resource-card">
         <div class="card-icon">💡</div>
         <h3>Rent & Utility Assistance</h3>
         <p>Explore programs that may help with rent, eviction prevention, electricity and water bills.</p>
       </article>
 
-      <article class="resource-card" data-search="food pantry groceries meals food banks">
+      <article class="resource-card">
         <div class="card-icon">🥫</div>
         <h3>Food Assistance</h3>
         <p>Discover food banks, community pantries, meal programs and nutrition assistance.</p>
       </article>
 
-      <article class="resource-card" data-search="employment jobs income workforce benefits">
+      <article class="resource-card">
         <div class="card-icon">💼</div>
         <h3>Employment & Income</h3>
         <p>Find workforce development, job opportunities, income support and benefit resources.</p>
       </article>
 
-      <article class="resource-card" data-search="legal eviction tenant rights court">
+      <article class="resource-card">
         <div class="card-icon">⚖️</div>
         <h3>Legal Assistance</h3>
         <p>Explore tenant rights, legal aid, eviction information and community legal services.</p>
       </article>
 
-      <article class="resource-card" data-search="family children childcare parenting">
+      <article class="resource-card">
         <div class="card-icon">👨‍👩‍👧‍👦</div>
         <h3>Family & Childcare</h3>
         <p>Find family support, childcare assistance, parenting programs and children's services.</p>
       </article>
 
-      <article class="resource-card" data-search="transportation bus rides">
+      <article class="resource-card">
         <div class="card-icon">🚍</div>
         <h3>Transportation</h3>
         <p>Explore public transportation, transportation assistance and mobility resources.</p>
       </article>
 
-      <article class="resource-card" data-search="domestic violence safety crisis support">
+      <article class="resource-card">
         <div class="card-icon">🤝</div>
         <h3>Safety & Crisis Support</h3>
         <p>Find confidential support, safety resources and crisis assistance.</p>
       </article>
 
     </div>
-
-    <p class="no-results" id="noResults">
-      No matching categories found. Try another search.
-    </p>
 
   </div>
 </section>
@@ -549,7 +528,9 @@ footer .footer-logo {
 </main>
 
 <footer>
-  <div class="footer-logo">Georgia Pathways</div>
+  <div style="font-family:Georgia,serif;font-size:24px;">
+    Georgia Pathways
+  </div>
   <p>Connecting Communities. Creating Pathways. Building Stability.</p>
   <p>Serving Hall County & Forsyth County, Georgia.</p>
   <p>Resource availability and eligibility may vary. Always verify details with the providing organization.</p>
@@ -559,25 +540,14 @@ footer .footer-logo {
 <script>
 const searchInput = document.getElementById("resourceSearch");
 const cards = document.querySelectorAll(".resource-card");
-const noResults = document.getElementById("noResults");
 
 searchInput.addEventListener("input", function () {
   const searchTerm = this.value.toLowerCase().trim();
-  let visibleCount = 0;
 
   cards.forEach(card => {
-    const searchableText =
-      (card.innerText + " " + card.dataset.search).toLowerCase();
-
-    const matches = searchableText.includes(searchTerm);
-
+    const matches = card.innerText.toLowerCase().includes(searchTerm);
     card.style.display = matches ? "block" : "none";
-
-    if (matches) visibleCount++;
   });
-
-  noResults.style.display =
-    visibleCount === 0 ? "block" : "none";
 });
 </script>
 
