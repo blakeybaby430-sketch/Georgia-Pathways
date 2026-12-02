@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Find Help | Georgia Pathways</title>
+
   <style>
     :root {
       --green: #315b49;
@@ -45,7 +46,11 @@
       text-decoration: none;
     }
 
-    nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
 
     nav a {
       color: var(--text);
@@ -69,14 +74,14 @@
     }
 
     .hero p {
-      max-width: 650px;
+      max-width: 680px;
       margin: auto;
       font-size: 17px;
       color: #edf2ed;
     }
 
     main {
-      max-width: 1050px;
+      max-width: 1100px;
       margin: auto;
       padding: 45px 20px 70px;
     }
@@ -202,9 +207,7 @@
       text-align: center;
     }
 
-    .directory {
-      margin-top: 65px;
-    }
+    .directory { margin-top: 65px; }
 
     .directory h2 {
       color: var(--dark);
@@ -238,6 +241,7 @@
     .directory-item a {
       color: var(--green);
       overflow-wrap: anywhere;
+      font-weight: bold;
     }
 
     .notice {
@@ -249,6 +253,15 @@
       font-size: 14px;
     }
 
+    .safety-notice {
+      background: #fff3ef;
+      border-left: 4px solid #b64d3b;
+      padding: 17px;
+      border-radius: 5px;
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
     footer {
       background: var(--dark);
       color: white;
@@ -256,8 +269,6 @@
       padding: 25px 15px;
       font-size: 14px;
     }
-
-    footer a { color: white; }
 
     @media (max-width: 600px) {
       header { justify-content: center; }
@@ -271,6 +282,7 @@
 
 <header>
   <a class="logo" href="index.html">Georgia Pathways</a>
+
   <nav>
     <a href="index.html">Home</a>
     <a href="resources.html">Find Resources</a>
@@ -307,10 +319,13 @@
         <label for="need">2. What kind of help are you looking for?</label>
         <select id="need" required>
           <option value="">Select the help you need</option>
-          <option value="housing">Housing or emergency shelter</option>
-          <option value="rent">Rent or utility assistance</option>
-          <option value="food">Food or basic necessities</option>
+          <option value="housing">Emergency shelter or homelessness support</option>
+          <option value="rent">Rent or eviction-prevention assistance</option>
+          <option value="utilities">Utility or energy-bill assistance</option>
+          <option value="food">Food, groceries or basic necessities</option>
           <option value="family">Help for families with children</option>
+          <option value="transport">Transportation assistance</option>
+          <option value="safety">Domestic violence or personal safety support</option>
           <option value="multiple">Several needs or help figuring out where to start</option>
         </select>
       </div>
@@ -332,7 +347,7 @@
 
   <section class="results" id="results" aria-live="polite">
     <h2>Your Potential Pathways</h2>
-    <p class="results-intro">Based on your answers, these organizations may be a useful place to start.</p>
+    <p class="results-intro">Based on your answers, these organizations may be a useful place to start. Contact each organization to confirm availability and eligibility.</p>
     <div class="resource-grid" id="resourceResults"></div>
   </section>
 
@@ -341,34 +356,70 @@
 
     <div class="county-section">
       <h3>Hall County – Gainesville</h3>
+
       <div class="directory-list">
 
         <div class="directory-item">
           <strong>Ninth District Opportunity</strong>
-          <p>Housing programs, rent and utility assistance, community support and housing advocacy.</p>
+          <p>Community resource coordination, crisis rent and utility assistance, housing advocacy, energy assistance, emergency food referrals and transportation assistance.</p>
           <p>Phone: 770-534-8826</p>
-          <a href="https://www.ndo.org/area/hall/" target="_blank" rel="noopener">Visit website</a>
+          <a href="https://www.ndo.org/area/hall/" target="_blank" rel="noopener">Hall County office and services</a>
         </div>
 
         <div class="directory-item">
           <strong>Family Promise of Hall County</strong>
-          <p>Family shelter, case management, food, diapers and support for families experiencing homelessness.</p>
+          <p>Family-focused support including shelter, food, diapers, case management and assistance for families experiencing housing instability.</p>
           <p>Phone: 770-535-0786</p>
           <a href="https://www.familypromisehall.org/get-help" target="_blank" rel="noopener">Request help</a>
         </div>
 
         <div class="directory-item">
           <strong>Good News at Noon</strong>
-          <p>Meals, outreach services, showers and housing-related support.</p>
+          <p>Meals, outreach, showers, basic necessities and shelter-related support. Its transitional shelter includes a men's program; contact them to confirm current intake options.</p>
           <p>Phone: 770-503-1366</p>
           <a href="https://goodnewsatnoon.org/" target="_blank" rel="noopener">Visit website</a>
         </div>
 
         <div class="directory-item">
-          <strong>United Way of Hall County</strong>
-          <p>Community resource connections and help finding local services.</p>
+          <strong>Good Samaritan Food Ministries</strong>
+          <p>Food assistance and pantry services for people experiencing food insecurity. Ask about service area, distribution times and requirements before visiting.</p>
+          <p>Phone: 770-532-3371</p>
+          <a href="https://www.gmbc.org/" target="_blank" rel="noopener">Visit Chattahoochee Baptist Association</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Gainesville-Hall Community Food Pantry</strong>
+          <p>Community food pantry serving people who need grocery assistance.</p>
+          <p>Phone: 678-696-1235</p>
+          <a href="https://communityfoodpantry.net/" target="_blank" rel="noopener">Visit website</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>South Hall Community Food Pantry</strong>
+          <p>Food assistance for individuals and families in Hall County.</p>
+          <p>Phone: 678-865-6588</p>
+          <a href="https://www.facebook.com/SouthHallCommunityFoodPantry/" target="_blank" rel="noopener">Find pantry information</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Gateway Domestic Violence Center</strong>
+          <p>Confidential crisis support, emergency shelter and advocacy for survivors of domestic violence and their children.</p>
+          <p><strong>24-hour crisis hotline: 770-536-5860</strong></p>
+          <a href="https://www.gatewaydvcenter.org/" target="_blank" rel="noopener">Visit website</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Hall Area Transit / WeGo</strong>
+          <p>Public transportation and rideshare transportation options in the Gainesville and Hall County area. Ask about routes, fares and eligibility.</p>
+          <p>Phone: 770-503-3333</p>
+          <a href="https://www.gainesville.org/520/WeGo" target="_blank" rel="noopener">Explore transportation options</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>United Way of Hall County – Compass Center</strong>
+          <p>Community referrals for housing, food, transportation, financial assistance and other basic needs.</p>
           <p>Phone: 770-536-1121</p>
-          <a href="https://www.unitedwayhallcounty.org/basicneeds" target="_blank" rel="noopener">Explore basic-needs resources</a>
+          <a href="https://www.unitedwayhallcounty.org/gethelp" target="_blank" rel="noopener">Get connected with help</a>
         </div>
 
       </div>
@@ -376,26 +427,53 @@
 
     <div class="county-section">
       <h3>Forsyth County – Cumming</h3>
+
       <div class="directory-list">
 
         <div class="directory-item">
           <strong>Ninth District Opportunity</strong>
-          <p>Community resource coordination, housing advocacy and assistance programs for eligible households.</p>
-          <p>Forsyth County service area</p>
-          <a href="https://www.ndo.org/services/housing-programs/" target="_blank" rel="noopener">Explore housing programs</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Family Promise of Forsyth County</strong>
-          <p>Family support, housing instability services, prevention assistance and case management.</p>
-          <p>Phone: 678-476-4657</p>
-          <a href="https://www.fpforsyth.org/community-based-services" target="_blank" rel="noopener">Explore services</a>
+          <p>Community resource coordination, crisis rent and utility assistance, housing advocacy and other support for eligible households.</p>
+          <p>Phone: 770-889-9420</p>
+          <p>Appointments are required. Walk-ins may not be accepted.</p>
+          <a href="https://www.ndo.org/area/forsyth/" target="_blank" rel="noopener">Forsyth County office and services</a>
         </div>
 
         <div class="directory-item">
           <strong>The Place</strong>
-          <p>Short-term financial assistance for eligible families with children and senior households, including rent and utilities.</p>
-          <a href="https://www.theplacega.org/financial-assistance/" target="_blank" rel="noopener">Request assistance</a>
+          <p>Food pantry, emergency food assistance and possible short-term financial assistance for eligible Forsyth County residents. Funding and eligibility restrictions apply.</p>
+          <p>Phone: 770-887-1098</p>
+          <p>Forsyth pantry: Tuesday–Thursday, 9:00 a.m.–1:30 p.m.</p>
+          <a href="https://www.theplacega.org/contact-us/" target="_blank" rel="noopener">Contact The Place</a>
+          <p><a href="https://www.theplacega.org/fin-asst-initial-request" target="_blank" rel="noopener">Financial assistance application</a></p>
+        </div>
+
+        <div class="directory-item">
+          <strong>Meals by Grace</strong>
+          <p>Client-choice food pantry and food support for families. Contact the organization about registration, eligibility and available food services.</p>
+          <p>Location: 3540 Keith Bridge Road, Cumming, GA 30041</p>
+          <a href="https://mealsbygrace.org/" target="_blank" rel="noopener">Visit website and find pantry information</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Cumming First United Methodist Church Food Pantry</strong>
+          <p>Community food pantry offering grocery assistance.</p>
+          <p>Phone: 770-887-2900</p>
+          <p>Published pantry hours: Wednesday, 9:00–11:00 a.m.</p>
+          <a href="https://cfumcga.com/foodpantry" target="_blank" rel="noopener">Visit pantry information</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Family Haven of Forsyth County</strong>
+          <p>Confidential emergency shelter, crisis support, legal advocacy and other services for survivors of domestic violence and their children.</p>
+          <p><strong>24-hour crisis hotline: 770-887-1121</strong></p>
+          <p>Administrative office: 770-889-6384</p>
+          <a href="https://familyhavenforsyth.org/" target="_blank" rel="noopener">Visit website</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>United Way of Forsyth & Dawson Counties</strong>
+          <p>Community resource connections for financial assistance, housing, shelter, food and other local needs.</p>
+          <a href="https://www.uwfd.org/resources" target="_blank" rel="noopener">Explore community resources</a>
         </div>
 
       </div>
@@ -403,26 +481,40 @@
 
     <div class="county-section">
       <h3>Georgia – Statewide Support</h3>
+
       <div class="directory-list">
 
         <div class="directory-item">
-          <strong>Georgia Department of Community Affairs</strong>
-          <p>Information about homelessness assistance, housing programs and local Continuum of Care contacts.</p>
-          <a href="https://dca.georgia.gov/affordable-housing/homelessness-assistance" target="_blank" rel="noopener">Explore housing assistance</a>
+          <strong>Georgia 211</strong>
+          <p>Free information and referrals for housing, food, utilities, transportation, health services and other community support.</p>
+          <p>Call 211 or use the online resource directory.</p>
+          <a href="https://www.211.org/" target="_blank" rel="noopener">Find help through 211</a>
         </div>
 
         <div class="directory-item">
-          <strong>Georgia 211</strong>
-          <p>Information and referrals for housing, food, utilities, transportation and other community services.</p>
-          <a href="https://www.211.org/" target="_blank" rel="noopener">Find help through 211</a>
+          <strong>Georgia Department of Community Affairs</strong>
+          <p>Information about homelessness assistance, coordinated entry and housing service networks across Georgia.</p>
+          <a href="https://dca.georgia.gov/affordable-housing/homelessness-assistance" target="_blank" rel="noopener">Explore homelessness assistance</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Georgia Domestic Violence Hotline</strong>
+          <p>Statewide confidential support and referrals for people experiencing domestic violence.</p>
+          <p><strong>24-hour hotline: 1-800-334-2836</strong></p>
+          <a href="https://gcadv.org/" target="_blank" rel="noopener">Georgia Coalition Against Domestic Violence</a>
         </div>
 
       </div>
     </div>
   </section>
 
+  <div class="safety-notice">
+    <strong>Your safety matters.</strong>
+    If you are in immediate danger, call 911. If you are experiencing domestic violence, contact the appropriate confidential hotline above. You do not have to visit a shelter's physical location to ask about help.
+  </div>
+
   <div class="notice">
-    <strong>Important:</strong> Georgia Pathways is an independent resource guide, not a government agency or service provider. A listing or match does not guarantee assistance or eligibility. Programs may have waiting lists, funding limits, service-area restrictions and application requirements. Contact each organization directly to confirm current availability.
+    <strong>Important:</strong> Georgia Pathways is an independent resource guide, not a government agency or service provider. A listing or finder match does not guarantee assistance or eligibility. Programs may have waiting lists, limited funding, service-area restrictions, appointment requirements and application rules. Contact each organization directly to confirm current services, availability, hours and eligibility. Information should be checked regularly because programs can change.
   </div>
 
 </main>
@@ -438,19 +530,19 @@
     {
       name: "Ninth District Opportunity – Hall County",
       county: ["hall"],
-      needs: ["housing", "rent", "multiple"],
+      needs: ["housing", "rent", "utilities", "food", "transport", "multiple"],
       situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Housing programs, rent and utility assistance, housing advocacy and community resource coordination.",
+      description: "Community resource coordination, crisis rent and utility assistance, housing advocacy, energy assistance and other support. Ask about current funding and eligibility.",
       phone: "770-534-8826",
       link: "https://www.ndo.org/area/hall/",
-      linkText: "Hall County information"
+      linkText: "Hall County office and services"
     },
     {
       name: "Family Promise of Hall County",
       county: ["hall"],
       needs: ["housing", "family", "multiple"],
       situations: ["homeless", "risk", "unsure"],
-      description: "Family shelter, personalized case management, food, diapers and support for families with children.",
+      description: "Family shelter, case management, food, diapers and support for families experiencing housing instability.",
       phone: "770-535-0786",
       link: "https://www.familypromisehall.org/get-help",
       linkText: "Request help"
@@ -460,74 +552,164 @@
       county: ["hall"],
       needs: ["housing", "food", "multiple"],
       situations: ["homeless", "risk", "unsure"],
-      description: "Meals, showers, outreach services and housing-related support.",
+      description: "Meals, showers, outreach services and basic necessities. Its transitional shelter includes a men's program. Contact them to confirm intake options.",
       phone: "770-503-1366",
       link: "https://goodnewsatnoon.org/",
       linkText: "Visit website"
     },
     {
-      name: "United Way of Hall County",
+      name: "Good Samaritan Food Ministries",
       county: ["hall"],
-      needs: ["housing", "rent", "food", "family", "multiple"],
+      needs: ["food", "family", "multiple"],
       situations: ["homeless", "risk", "housed", "unsure"],
-      description: "A local connection point for basic-needs services and community resources.",
+      description: "Food assistance and pantry services. Call ahead to confirm distribution details and service requirements.",
+      phone: "770-532-3371",
+      link: "https://www.gmbc.org/",
+      linkText: "Visit organization website"
+    },
+    {
+      name: "Gainesville-Hall Community Food Pantry",
+      county: ["hall"],
+      needs: ["food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Community food pantry serving people who need grocery assistance.",
+      phone: "678-696-1235",
+      link: "https://communityfoodpantry.net/",
+      linkText: "Visit pantry website"
+    },
+    {
+      name: "South Hall Community Food Pantry",
+      county: ["hall"],
+      needs: ["food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Food assistance for individuals and families in Hall County. Contact the pantry for current distribution details.",
+      phone: "678-865-6588",
+      link: "https://www.facebook.com/SouthHallCommunityFoodPantry/",
+      linkText: "Find pantry information"
+    },
+    {
+      name: "Gateway Domestic Violence Center",
+      county: ["hall"],
+      needs: ["safety", "housing", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Confidential crisis support, emergency shelter and advocacy for survivors of domestic violence and their children. Call the 24-hour hotline.",
+      phone: "24-hour crisis hotline: 770-536-5860",
+      link: "https://www.gatewaydvcenter.org/",
+      linkText: "Visit website"
+    },
+    {
+      name: "Hall Area Transit / WeGo",
+      county: ["hall"],
+      needs: ["transport", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Public transportation and rideshare transportation options in the Gainesville and Hall County area. Ask about routes, fares and eligibility.",
+      phone: "770-503-3333",
+      link: "https://www.gainesville.org/520/WeGo",
+      linkText: "Explore transportation options"
+    },
+    {
+      name: "United Way of Hall County – Compass Center",
+      county: ["hall"],
+      needs: ["housing", "rent", "utilities", "food", "family", "transport", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "A local connection point for housing, food, transportation, financial assistance and other basic-needs referrals.",
       phone: "770-536-1121",
-      link: "https://www.unitedwayhallcounty.org/basicneeds",
-      linkText: "Explore resources"
+      link: "https://www.unitedwayhallcounty.org/gethelp",
+      linkText: "Get connected with help"
     },
     {
       name: "Ninth District Opportunity – Forsyth County",
       county: ["forsyth"],
-      needs: ["housing", "rent", "multiple"],
+      needs: ["housing", "rent", "utilities", "transport", "multiple"],
       situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Housing programs, housing advocacy and community resource coordination. Contact the organization to confirm local intake details.",
-      phone: "1-800-822-0179, extension 2026",
-      link: "https://www.ndo.org/services/housing-programs/",
-      linkText: "Explore housing programs"
-    },
-    {
-      name: "Family Promise of Forsyth County",
-      county: ["forsyth"],
-      needs: ["housing", "rent", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Family support, housing instability services, prevention assistance and case management.",
-      phone: "678-476-4657",
-      link: "https://www.fpforsyth.org/community-based-services",
-      linkText: "Explore services"
+      description: "Community resource coordination, crisis rent and utility assistance, housing advocacy and other support. Appointments are required; confirm current intake availability.",
+      phone: "770-889-9420",
+      link: "https://www.ndo.org/area/forsyth/",
+      linkText: "Forsyth County office and services"
     },
     {
       name: "The Place",
       county: ["forsyth"],
-      needs: ["rent", "food", "family", "multiple"],
-      situations: ["risk", "housed", "unsure"],
-      description: "Short-term financial assistance may be available for eligible families with children and senior households.",
-      phone: "Contact The Place through its website.",
-      link: "https://www.theplacega.org/financial-assistance/",
-      linkText: "Request assistance"
+      needs: ["rent", "utilities", "food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Food pantry, emergency food assistance and possible short-term financial assistance. Financial assistance has eligibility requirements and is limited to qualifying Forsyth and Dawson County residents.",
+      phone: "770-887-1098",
+      link: "https://www.theplacega.org/contact-us/",
+      linkText: "Contact The Place"
+    },
+    {
+      name: "Meals by Grace",
+      county: ["forsyth"],
+      needs: ["food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Client-choice food pantry and food support for families. Contact the organization about registration and current services.",
+      phone: "Contact through the organization website.",
+      link: "https://mealsbygrace.org/",
+      linkText: "Visit website"
+    },
+    {
+      name: "Cumming First United Methodist Church Food Pantry",
+      county: ["forsyth"],
+      needs: ["food", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Community food pantry offering grocery assistance. Published pantry hours are Wednesday, 9:00–11:00 a.m.; confirm before visiting.",
+      phone: "770-887-2900",
+      link: "https://cfumcga.com/foodpantry",
+      linkText: "Visit pantry information"
+    },
+    {
+      name: "Family Haven of Forsyth County",
+      county: ["forsyth"],
+      needs: ["safety", "housing", "family", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Confidential emergency shelter, crisis support, legal advocacy and other services for survivors of domestic violence and their children. Call the 24-hour crisis hotline.",
+      phone: "24-hour crisis hotline: 770-887-1121",
+      link: "https://familyhavenforsyth.org/",
+      linkText: "Visit website"
+    },
+    {
+      name: "United Way of Forsyth & Dawson Counties",
+      county: ["forsyth"],
+      needs: ["housing", "rent", "utilities", "food", "family", "transport", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Community resource connections for financial assistance, housing, shelter, food and other local needs.",
+      phone: "Use the online resource directory for current contact information.",
+      link: "https://www.uwfd.org/resources",
+      linkText: "Explore community resources"
+    },
+    {
+      name: "Georgia 211",
+      county: ["hall", "forsyth"],
+      needs: ["housing", "rent", "utilities", "food", "family", "transport", "safety", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Statewide information and referrals for housing, food, utilities, transportation and other community services.",
+      phone: "Call 211 or use the online resource directory.",
+      link: "https://www.211.org/",
+      linkText: "Find community help"
     },
     {
       name: "Georgia Department of Community Affairs",
       county: ["hall", "forsyth"],
       needs: ["housing", "rent", "multiple"],
       situations: ["homeless", "risk", "unsure"],
-      description: "Statewide information about homelessness assistance and local housing service networks.",
-      phone: "Georgia Balance of State hotline: 1-844-249-8367",
+      description: "Statewide information about homelessness assistance, coordinated entry and local housing service networks.",
+      phone: "Use the website to locate the appropriate local housing contact.",
       link: "https://dca.georgia.gov/affordable-housing/homelessness-assistance",
       linkText: "Explore housing assistance"
     },
     {
-      name: "Georgia 211",
+      name: "Georgia Domestic Violence Hotline",
       county: ["hall", "forsyth"],
-      needs: ["housing", "rent", "food", "family", "multiple"],
+      needs: ["safety", "housing", "family", "multiple"],
       situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Find referrals for housing, food, utilities, transportation and other local support.",
-      phone: "Visit the 211 website for contact options.",
-      link: "https://www.211.org/",
-      linkText: "Find community help"
+      description: "Statewide confidential support and referrals for people experiencing domestic violence.",
+      phone: "24-hour hotline: 1-800-334-2836",
+      link: "https://gcadv.org/",
+      linkText: "Visit Georgia Coalition Against Domestic Violence"
     }
   ];
 
-  // Read the county selected on the homepage.
+  // Automatically select the county passed from the homepage.
   const pageParams = new URLSearchParams(window.location.search);
   const homepageCounty = pageParams.get("county");
 
@@ -554,24 +736,35 @@
     resultsContainer.innerHTML = "";
 
     if (matches.length === 0) {
-      resultsContainer.innerHTML = `
-        <div class="no-results">
-          <h3>Let's try another route.</h3>
-          <p>We don't have a direct match for those answers yet. Try selecting "Several needs or help figuring out where to start," or contact Georgia 211 for additional referrals.</p>
-          <p><a href="https://www.211.org/" target="_blank" rel="noopener">Visit Georgia 211</a></p>
-        </div>
-      `;
+      const message = document.createElement("div");
+      message.className = "no-results";
+
+      const heading = document.createElement("h3");
+      heading.textContent = "Let's try another route.";
+
+      const paragraph = document.createElement("p");
+      paragraph.textContent = "We don't have a direct match for those answers yet. Try selecting 'Several needs or help figuring out where to start,' or contact Georgia 211 for additional referrals.";
+
+      const link = document.createElement("a");
+      link.href = "https://www.211.org/";
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Visit Georgia 211";
+
+      message.append(heading, paragraph, link);
+      resultsContainer.appendChild(message);
+
     } else {
       matches.forEach(resource => {
         const card = document.createElement("article");
         card.className = "resource-card";
 
-        const heading = document.createElement("h3");
-        heading.textContent = resource.name;
-
         const tag = document.createElement("span");
         tag.className = "tag";
         tag.textContent = "Potential pathway";
+
+        const heading = document.createElement("h3");
+        heading.textContent = resource.name;
 
         const description = document.createElement("p");
         description.textContent = resource.description;
@@ -591,7 +784,10 @@
     }
 
     resultsSection.style.display = "block";
-    resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    resultsSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
   });
 </script>
 
