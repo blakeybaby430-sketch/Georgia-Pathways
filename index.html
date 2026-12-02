@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -152,13 +151,24 @@ nav a:hover {
   margin-top: 28px;
 }
 
-.counties span {
+.counties a {
+  display: inline-block;
   background: white;
   color: var(--green);
   padding: 8px 17px;
   border-radius: 30px;
   font-size: 13px;
   border: 1px solid #dce5db;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.counties a:hover,
+.counties a:focus-visible {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+  outline: none;
 }
 
 section {
@@ -390,8 +400,8 @@ footer p {
     </a>
 
     <div class="counties">
-      <span>Hall County</span>
-      <span>Forsyth County</span>
+      <a href="resources.html#finderForm">Hall County</a>
+      <a href="resources.html#finderForm">Forsyth County</a>
     </div>
   </div>
 </section>
@@ -474,7 +484,6 @@ footer p {
       </article>
 
     </div>
-
   </div>
 </section>
 
