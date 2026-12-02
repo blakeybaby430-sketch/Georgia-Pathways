@@ -323,6 +323,8 @@
           <option value="family">Help for families with children</option>
           <option value="transport">Transportation assistance</option>
           <option value="safety">Domestic violence or personal safety support</option>
+          <option value="employment">Employment, job search or job training</option>
+          <option value="legal">Legal assistance or legal information</option>
           <option value="multiple">Several needs or help figuring out where to start</option>
         </select>
       </div>
@@ -475,8 +477,7 @@
       <div class="directory-list">
         <div class="directory-item">
           <strong>NewtonCAN</strong>
-          <p>Community resource coordination and connections to local support. Ask about current housing, food, financial assistance and referral options.</p>
-          <p>NewtonCAN is an online resource guide and is not staffed to provide individual assistance.</p>
+          <p>Community resource guide with connections to local housing, food, financial assistance and other support. NewtonCAN is an online resource guide and is not staffed to provide individual assistance or referrals.</p>
           <a href="https://www.newtoncan.org/" target="_blank" rel="noopener">Visit NewtonCAN</a>
         </div>
 
@@ -553,6 +554,36 @@
           <strong>Georgia Department of Community Affairs</strong>
           <p>Information about homelessness assistance, coordinated entry and housing service networks across Georgia.</p>
           <a href="https://dca.georgia.gov/affordable-housing/homelessness-assistance" target="_blank" rel="noopener">Explore homelessness assistance</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Georgia Department of Labor – Career Centers</strong>
+          <p>Job-search assistance, career services, job listings, résumé support and information about training opportunities.</p>
+          <p>Hall and Forsyth Counties: Gainesville Career Center, 2756 Atlanta Highway, Gainesville, GA 30504.</p>
+          <p>Newton County: Covington Career Center, 7249 Industrial Boulevard NE, Covington, GA 30014.</p>
+          <p>Career center contact: 877-709-8185. Call to confirm services and appointments.</p>
+          <a href="https://dol.georgia.gov/locations/career-center" target="_blank" rel="noopener">Find a Georgia Career Center</a>
+          <p><a href="https://dol.georgia.gov/individuals/job-search-assistance" target="_blank" rel="noopener">Explore job-search assistance</a></p>
+        </div>
+
+        <div class="directory-item">
+          <strong>WorkSource Georgia Mountains</strong>
+          <p>Workforce training and education funding for eligible residents of Hall and Forsyth Counties. Programs may help qualifying adults, young people and dislocated workers pay for approved training. Eligibility and available funding vary. This program does not list Newton County in its service area.</p>
+          <p>Phone: 770-538-2727</p>
+          <a href="https://www.gmrc.ga.gov/jobseekers" target="_blank" rel="noopener">Explore job seeker services</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>Georgia Legal Services Program</strong>
+          <p>Free civil legal assistance for qualifying low-income Georgians in Hall, Forsyth and Newton Counties. Services may include housing, eviction prevention, family law, public benefits and other civil legal matters. Income, case type and other eligibility requirements apply. Criminal cases are not handled.</p>
+          <p><strong>Statewide intake: 1-833-457-7529</strong></p>
+          <a href="https://www.glsp.org/need-help/" target="_blank" rel="noopener">Check eligibility and apply for help</a>
+        </div>
+
+        <div class="directory-item">
+          <strong>GeorgiaLegalAid.org</strong>
+          <p>Free legal information, self-help guides and links to legal assistance resources for people in Georgia. This is an information resource and does not guarantee attorney representation.</p>
+          <a href="https://www.georgialegalaid.org/" target="_blank" rel="noopener">Explore Georgia legal resources</a>
         </div>
 
         <div class="directory-item">
@@ -803,12 +834,53 @@
       link: "https://www.projectrenewalga.org/",
       linkText: "Visit Project ReNeWal"
     },
+
+    {
+      name: "Georgia Department of Labor – Career Centers",
+      county: ["hall", "forsyth", "newton"],
+      needs: ["employment", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Job-search assistance, career services, job listings, résumé support and information about training opportunities. Hall and Forsyth residents are served by the Gainesville Career Center at 2756 Atlanta Highway, Gainesville, GA 30504. Newton residents are served by the Covington Career Center at 7249 Industrial Boulevard NE, Covington, GA 30014. Call to confirm services and appointments.",
+      phone: "Career center contact: 877-709-8185",
+      link: "https://dol.georgia.gov/locations/career-center",
+      linkText: "Find a Georgia Career Center"
+    },
+    {
+      name: "WorkSource Georgia Mountains",
+      county: ["hall", "forsyth"],
+      needs: ["employment", "multiple"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Workforce training and education funding for eligible residents of Hall and Forsyth Counties. Programs may help qualifying adults, young people and dislocated workers pay for approved training. Eligibility and available funding vary.",
+      phone: "770-538-2727",
+      link: "https://www.gmrc.ga.gov/jobseekers",
+      linkText: "Explore job seeker services"
+    },
+    {
+      name: "Georgia Legal Services Program",
+      county: ["hall", "forsyth", "newton"],
+      needs: ["legal"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Free civil legal assistance for qualifying low-income Georgians in Hall, Forsyth and Newton Counties. Services may include housing, eviction prevention, family law, public benefits and other civil legal matters. Income, case type and other eligibility requirements apply. Criminal cases are not handled.",
+      phone: "Statewide intake: 1-833-457-7529",
+      link: "https://www.glsp.org/need-help/",
+      linkText: "Check eligibility and apply for help"
+    },
+    {
+      name: "GeorgiaLegalAid.org",
+      county: ["hall", "forsyth", "newton"],
+      needs: ["legal"],
+      situations: ["homeless", "risk", "housed", "unsure"],
+      description: "Free legal information, self-help guides and links to legal assistance resources for people in Georgia. This is an information resource and does not guarantee attorney representation.",
+      phone: "Use the website for legal information and self-help resources.",
+      link: "https://www.georgialegalaid.org/",
+      linkText: "Explore Georgia legal resources"
+    },
     {
       name: "Georgia 211",
       county: ["hall", "forsyth", "newton"],
-      needs: ["housing", "rent", "utilities", "food", "family", "transport", "safety", "multiple"],
+      needs: ["housing", "rent", "utilities", "food", "family", "transport", "safety", "employment", "legal", "multiple"],
       situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Statewide information and referrals for housing, food, utilities, transportation and other community services. Ask for options serving your county.",
+      description: "Statewide information and referrals for housing, food, utilities, transportation, employment, legal resources and other community services. Ask for options serving your county.",
       phone: "Call 211 or use the online resource directory.",
       link: "https://www.211.org/",
       linkText: "Find community help"
