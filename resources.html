@@ -2,283 +2,244 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Find Help | Georgia Pathways</title>
-
-  <style>
-    :root {
-      --green: #315b49;
-      --dark: #203d32;
-      --sage: #e7eee7;
-      --cream: #faf8f1;
-      --gold: #c49b58;
-      --text: #303b34;
-      --muted: #68746c;
-      --white: #ffffff;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    header {
-      background: var(--white);
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      border-bottom: 1px solid #e5e8e1;
-    }
-
-    .logo {
-      color: var(--green);
-      font-size: 23px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    nav a:hover { color: var(--gold); }
-
-    .hero {
-      background: var(--green);
-      color: white;
-      text-align: center;
-      padding: 65px 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(30px, 5vw, 44px);
-      margin: 0 0 12px;
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: auto;
-      font-size: 17px;
-      color: #edf2ed;
-    }
-
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 45px 20px 70px;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
-    .section-heading h2 {
-      color: var(--dark);
-      font-size: 29px;
-      margin-bottom: 8px;
-    }
-
-    .section-heading p {
-      color: var(--muted);
-      margin: 0;
-    }
-
-    .finder {
-      background: white;
-      padding: 30px;
-      border-radius: 16px;
-      box-shadow: 0 5px 22px #263c3010;
-      max-width: 760px;
-      margin: auto;
-    }
-
-    .field { margin-bottom: 23px; }
-
-    label {
-      display: block;
-      font-weight: bold;
-      margin-bottom: 8px;
-      color: var(--dark);
-    }
-
-    select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ccd5cc;
-      border-radius: 8px;
-      background: white;
-      color: var(--text);
-      font-size: 16px;
-    }
-
-    button {
-      border: 0;
-      border-radius: 8px;
-      padding: 14px 24px;
-      background: var(--green);
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    button:hover { background: var(--dark); }
-
-    .results {
-      margin-top: 40px;
-      display: none;
-    }
-
-    .results h2 {
-      text-align: center;
-      color: var(--dark);
-      margin-bottom: 8px;
-    }
-
-    .results-intro {
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 25px;
-    }
-
-    .resource-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .resource-card {
-      background: white;
-      border: 1px solid #e2e8e0;
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 3px 12px #263c3009;
-    }
-
-    .resource-card h3 {
-      color: var(--green);
-      margin: 0 0 8px;
-      font-size: 20px;
-    }
-
-    .resource-card p { margin: 7px 0; }
-
-    .resource-card a {
-      color: var(--green);
-      font-weight: bold;
-      overflow-wrap: anywhere;
-    }
-
-    .tag {
-      display: inline-block;
-      background: var(--sage);
-      color: var(--dark);
-      border-radius: 20px;
-      padding: 4px 10px;
-      font-size: 12px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    .no-results {
-      background: white;
-      border-radius: 12px;
-      padding: 25px;
-      text-align: center;
-    }
-
-    .directory { margin-top: 65px; }
-
-    .directory h2 {
-      color: var(--dark);
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .county-section { margin-bottom: 35px; }
-
-    .county-section h3 {
-      color: var(--green);
-      border-bottom: 2px solid #dce5dc;
-      padding-bottom: 8px;
-    }
-
-    .directory-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .directory-item {
-      background: white;
-      border-radius: 10px;
-      padding: 17px;
-      border: 1px solid #e6eae4;
-    }
-
-    .directory-item strong { color: var(--dark); }
-
-    .directory-item a {
-      color: var(--green);
-      overflow-wrap: anywhere;
-      font-weight: bold;
-    }
-
-    .notice {
-      background: #f0eee5;
-      border-left: 4px solid var(--gold);
-      padding: 15px;
-      border-radius: 5px;
-      margin-top: 30px;
-      font-size: 14px;
-    }
-
-    .safety-notice {
-      background: #fff3ef;
-      border-left: 4px solid #b64d3b;
-      padding: 17px;
-      border-radius: 5px;
-      margin-top: 25px;
-      font-size: 14px;
-    }
-
-    footer {
-      background: var(--dark);
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-      font-size: 14px;
-    }
-
-    @media (max-width: 600px) {
-      header { justify-content: center; }
-      nav { justify-content: center; gap: 13px; }
-      .finder { padding: 22px 17px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Help | Georgia Pathways</title>
+<style>
+:root {
+  --green:#315b49;
+  --dark:#203d32;
+  --sage:#e7eee7;
+  --cream:#faf8f1;
+  --gold:#c49b58;
+  --text:#303b34;
+  --muted:#68746c;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.6;
+}
+header {
+  background:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  border-bottom:1px solid #e5e8e1;
+}
+.logo {
+  color:var(--green);
+  font-size:23px;
+  font-weight:bold;
+  text-decoration:none;
+}
+nav {display:flex;gap:20px;flex-wrap:wrap}
+nav a {
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
+nav a:hover,.resource-card a:hover,.directory-item a:hover {
+  color:var(--gold);
+}
+.hero {
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:65px 20px;
+}
+.hero h1 {
+  font-size:clamp(30px,5vw,44px);
+  margin:0 0 12px;
+}
+.hero p {
+  max-width:720px;
+  margin:auto;
+  font-size:17px;
+  color:#edf2ed;
+}
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:45px 20px 70px;
+}
+.section-heading {
+  text-align:center;
+  margin-bottom:28px;
+}
+.section-heading h2 {
+  color:var(--dark);
+  font-size:29px;
+  margin-bottom:8px;
+}
+.section-heading p {
+  color:var(--muted);
+  margin:0;
+}
+.finder {
+  background:white;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 5px 22px #263c3010;
+  max-width:760px;
+  margin:auto;
+}
+.field {margin-bottom:23px}
+label {
+  display:block;
+  font-weight:bold;
+  margin-bottom:8px;
+  color:var(--dark);
+}
+select {
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd5cc;
+  border-radius:8px;
+  background:white;
+  color:var(--text);
+  font-size:16px;
+}
+button {
+  border:0;
+  border-radius:8px;
+  padding:14px 24px;
+  background:var(--green);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  width:100%;
+}
+button:hover {background:var(--dark)}
+.results {
+  margin-top:40px;
+  display:none;
+}
+.results h2 {
+  text-align:center;
+  color:var(--dark);
+  margin-bottom:8px;
+}
+.results-intro {
+  text-align:center;
+  color:var(--muted);
+  margin-bottom:25px;
+}
+.resource-grid,.directory-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:16px;
+}
+.resource-card,.directory-item {
+  background:white;
+  border:1px solid #e2e8e0;
+  border-radius:12px;
+  padding:21px;
+  box-shadow:0 3px 12px #263c3009;
+  overflow-wrap:anywhere;
+}
+.resource-card h3,.directory-item h4 {
+  color:var(--green);
+  margin:0 0 8px;
+  font-size:19px;
+}
+.resource-card p,.directory-item p {margin:7px 0}
+.resource-card a,.directory-item a {
+  color:var(--green);
+  font-weight:bold;
+  overflow-wrap:anywhere;
+}
+.tag {
+  display:inline-block;
+  background:var(--sage);
+  color:var(--dark);
+  border-radius:20px;
+  padding:4px 10px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+.eligibility {
+  background:#f4f5ef;
+  border-radius:7px;
+  padding:9px;
+  font-size:13px;
+  margin-top:10px!important;
+}
+.no-results {
+  background:white;
+  border-radius:12px;
+  padding:25px;
+  text-align:center;
+}
+.directory {margin-top:65px}
+.directory > h2 {
+  color:var(--dark);
+  text-align:center;
+  margin-bottom:10px;
+}
+.directory-intro {
+  color:var(--muted);
+  text-align:center;
+  margin:0 auto 30px;
+  max-width:750px;
+}
+.county-section {margin-bottom:42px}
+.county-section h3 {
+  color:var(--green);
+  border-bottom:2px solid #dce5dc;
+  padding-bottom:8px;
+}
+.directory-item h4 {font-size:18px}
+.directory-item .category {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+.notice {
+  background:#f0eee5;
+  border-left:4px solid var(--gold);
+  padding:15px;
+  border-radius:5px;
+  margin-top:30px;
+  font-size:14px;
+}
+.safety-notice {
+  background:#fff3ef;
+  border-left:4px solid #b64d3b;
+  padding:17px;
+  border-radius:5px;
+  margin-top:25px;
+  font-size:14px;
+}
+footer {
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+  font-size:14px;
+}
+@media(max-width:600px) {
+  header {justify-content:center}
+  nav {justify-content:center;gap:13px}
+  .finder {padding:22px 17px}
+  main {padding:30px 15px 55px}
+}
+</style>
 </head>
-
 <body>
+
 <header>
   <a class="logo" href="index.html">Georgia Pathways</a>
   <nav>
@@ -297,7 +258,7 @@
 <main>
   <section class="section-heading">
     <h2>Personalized Assistance Finder</h2>
-    <p>Answer three quick questions to find resources that may fit your situation.</p>
+    <p>Answer three quick questions to find organizations and programs that may fit your situation.</p>
   </section>
 
   <section class="finder">
@@ -317,14 +278,22 @@
         <select id="need" required>
           <option value="">Select the help you need</option>
           <option value="housing">Emergency shelter or homelessness support</option>
-          <option value="rent">Rent or eviction-prevention assistance</option>
+          <option value="rent">Rent, deposits or eviction prevention</option>
           <option value="utilities">Utility or energy-bill assistance</option>
           <option value="food">Food, groceries or basic necessities</option>
           <option value="family">Help for families with children</option>
+          <option value="childcare">Childcare or early childhood programs</option>
           <option value="transport">Transportation assistance</option>
-          <option value="safety">Domestic violence or personal safety support</option>
+          <option value="clothing">Clothing, shoes or household essentials</option>
+          <option value="hygiene">Showers, laundry or hygiene supplies</option>
+          <option value="healthcare">Medical, dental or health insurance</option>
+          <option value="mentalhealth">Mental health or substance-use support</option>
+          <option value="disability">Disability services or support</option>
+          <option value="seniors">Senior services or caregiver support</option>
+          <option value="benefits">SNAP, Medicaid, WIC or cash assistance</option>
           <option value="employment">Employment, job search or job training</option>
           <option value="legal">Legal assistance or legal information</option>
+          <option value="safety">Domestic violence or personal safety support</option>
           <option value="multiple">Several needs or help figuring out where to start</option>
         </select>
       </div>
@@ -346,263 +315,43 @@
 
   <section class="results" id="results" aria-live="polite">
     <h2>Your Potential Pathways</h2>
-    <p class="results-intro">Based on your answers, these organizations may be a useful place to start. Contact each organization to confirm availability and eligibility.</p>
+    <p class="results-intro">These organizations or programs may be a useful place to start. Review the eligibility information and contact each organization to confirm current services and availability.</p>
     <div class="resource-grid" id="resourceResults"></div>
   </section>
 
   <section class="directory">
     <h2>Browse All Community Resources</h2>
+    <p class="directory-intro">Explore local organizations, public programs and statewide services. Some organizations provide direct assistance, while others offer referrals, information or help applying for benefits.</p>
 
     <div class="county-section">
       <h3>Hall County – Gainesville</h3>
-      <div class="directory-list">
-        <div class="directory-item">
-          <strong>Ninth District Opportunity</strong>
-          <p>Community resource coordination, crisis rent and utility assistance, housing advocacy, energy assistance, emergency food referrals and transportation assistance.</p>
-          <p>Phone: 770-534-8826</p>
-          <a href="https://www.ndo.org/area/hall/" target="_blank" rel="noopener">Hall County office and services</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Family Promise of Hall County</strong>
-          <p>Family-focused support including shelter, food, diapers, case management and assistance for families experiencing housing instability.</p>
-          <p>Phone: 770-535-0786</p>
-          <a href="https://www.familypromisehall.org/get-help" target="_blank" rel="noopener">Request help</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Good News at Noon</strong>
-          <p>Meals, outreach, showers, basic necessities and shelter-related support. Its transitional shelter includes a men's program; contact them to confirm current intake options.</p>
-          <p>Phone: 770-503-1366</p>
-          <a href="https://goodnewsatnoon.org/" target="_blank" rel="noopener">Visit website</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Good Samaritan Food Ministries</strong>
-          <p>Food assistance and pantry services for people experiencing food insecurity. Ask about service area, distribution times and requirements before visiting.</p>
-          <p>Phone: 770-532-3371</p>
-          <a href="https://www.gmbc.org/" target="_blank" rel="noopener">Visit Chattahoochee Baptist Association</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Gainesville-Hall Community Food Pantry</strong>
-          <p>Community food pantry serving people who need grocery assistance.</p>
-          <p>Phone: 678-696-1235</p>
-          <a href="https://communityfoodpantry.net/" target="_blank" rel="noopener">Visit website</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>South Hall Community Food Pantry</strong>
-          <p>Food assistance for individuals and families in Hall County.</p>
-          <p>Phone: 678-865-6588</p>
-          <a href="https://www.facebook.com/SouthHallCommunityFoodPantry/" target="_blank" rel="noopener">Find pantry information</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Gateway Domestic Violence Center</strong>
-          <p>Confidential crisis support, emergency shelter and advocacy for survivors of domestic violence and their children.</p>
-          <p><strong>24-hour crisis hotline: 770-536-5860</strong></p>
-          <a href="https://www.gatewaydvcenter.org/" target="_blank" rel="noopener">Visit website</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Hall Area Transit / WeGo</strong>
-          <p>Public transportation and rideshare transportation options in the Gainesville and Hall County area. Ask about routes, fares and eligibility.</p>
-          <p>Phone: 770-503-3333</p>
-          <a href="https://www.gainesville.org/520/WeGo" target="_blank" rel="noopener">Explore transportation options</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>United Way of Hall County – Compass Center</strong>
-          <p>Community referrals for housing, food, transportation, financial assistance and other basic needs.</p>
-          <p>Phone: 770-536-1121</p>
-          <a href="https://www.unitedwayhallcounty.org/gethelp" target="_blank" rel="noopener">Get connected with help</a>
-        </div>
-      </div>
+      <div class="directory-list" id="hallDirectory"></div>
     </div>
 
     <div class="county-section">
       <h3>Forsyth County – Cumming</h3>
-      <div class="directory-list">
-        <div class="directory-item">
-          <strong>Ninth District Opportunity</strong>
-          <p>Community resource coordination, crisis rent and utility assistance, housing advocacy and other support for eligible households.</p>
-          <p>Phone: 770-889-9420</p>
-          <p>Appointments are required. Walk-ins may not be accepted.</p>
-          <a href="https://www.ndo.org/area/forsyth/" target="_blank" rel="noopener">Forsyth County office and services</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>The Place</strong>
-          <p>Food pantry, emergency food assistance and possible short-term financial assistance for eligible Forsyth County residents. Funding and eligibility restrictions apply.</p>
-          <p>Phone: 770-887-1098</p>
-          <p>Forsyth pantry: Tuesday–Thursday, 9:00 a.m.–1:30 p.m.</p>
-          <a href="https://www.theplacega.org/contact-us/" target="_blank" rel="noopener">Contact The Place</a>
-          <p><a href="https://www.theplacega.org/fin-asst-initial-request" target="_blank" rel="noopener">Financial assistance application</a></p>
-        </div>
-
-        <div class="directory-item">
-          <strong>Meals by Grace</strong>
-          <p>Client-choice food pantry and food support for families. Contact the organization about registration, eligibility and available food services.</p>
-          <p>Location: 3540 Keith Bridge Road, Cumming, GA 30041</p>
-          <a href="https://mealsbygrace.org/" target="_blank" rel="noopener">Visit website and find pantry information</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Cumming First United Methodist Church Food Pantry</strong>
-          <p>Community food pantry offering grocery assistance.</p>
-          <p>Phone: 770-887-2900</p>
-          <p>Published pantry hours: Wednesday, 9:00–11:00 a.m.</p>
-          <a href="https://cfumcga.com/foodpantry" target="_blank" rel="noopener">Visit pantry information</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Family Haven of Forsyth County</strong>
-          <p>Confidential emergency shelter, crisis support, legal advocacy and other services for survivors of domestic violence and their children.</p>
-          <p><strong>24-hour crisis hotline: 770-887-1121</strong></p>
-          <p>Administrative office: 770-889-6384</p>
-          <a href="https://familyhavenforsyth.org/" target="_blank" rel="noopener">Visit website</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>United Way of Forsyth &amp; Dawson Counties</strong>
-          <p>Community resource connections for financial assistance, housing, shelter, food and other local needs.</p>
-          <a href="https://www.uwfd.org/resources" target="_blank" rel="noopener">Explore community resources</a>
-        </div>
-      </div>
+      <div class="directory-list" id="forsythDirectory"></div>
     </div>
 
     <div class="county-section">
       <h3>Newton County – Covington</h3>
-      <div class="directory-list">
-        <div class="directory-item">
-          <strong>NewtonCAN</strong>
-          <p>Community resource guide with connections to local housing, food, financial assistance and other support. NewtonCAN is an online resource guide and is not staffed to provide individual assistance or referrals.</p>
-          <a href="https://www.newtoncan.org/" target="_blank" rel="noopener">Visit NewtonCAN</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Garden of Gethsemane Homeless Shelter</strong>
-          <p>Emergency and transitional shelter for individuals and families, along with meals and community outreach. Shelter intake requires a referral from an appropriate agency. NewtonCAN reports limited capacity due to storm damage, so call before relying on this option.</p>
-          <p>Phone: 770-787-8519</p>
-          <p>Address: 7133 Turner Lake Circle SW, Covington, GA 30014</p>
-          <p>Call to ask about referrals and current bed availability.</p>
-          <a href="https://www.gardenofgethsemanehomelessshelter.org/" target="_blank" rel="noopener">Visit shelter website</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Family Promise of NewRock</strong>
-          <p>Transitional housing for families with minor children in Newton and Rockdale Counties. This is not a same-day emergency shelter. The organization's website currently says it is working toward returning to full service, so call to confirm whether intake is open before relying on this option.</p>
-          <p>Intake: 470-721-4549</p>
-          <a href="https://familypromiseofnewrock.org/get-help/" target="_blank" rel="noopener">Local program details and intake</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>FaithWorks</strong>
-          <p>Limited emergency rent and utility assistance for qualifying Newton County residents. NewtonCAN lists assistance of up to $150, subject to program rules and funding. Applications are taken in person on Wednesdays and Fridays from 9:00–11:00 a.m.</p>
-          <p>Phone: 770-784-1884</p>
-          <p>Address: 7129 Turner Lake Circle SW, Covington, GA 30014</p>
-          <p>Ask about required paperwork before visiting. Assistance is limited and not guaranteed.</p>
-          <a href="https://www.newtoncan.org/financial-help" target="_blank" rel="noopener">View financial assistance details</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Salvation Army – Covington Service Center</strong>
-          <p>Emergency assistance may include rent, utility bills, food and other basic needs. Assistance is subject to eligibility, funding and program limits. NewtonCAN lists a once-in-a-lifetime limit for certain rent or utility assistance.</p>
-          <p>Phone: 770-786-2107 or 770-788-8274</p>
-          <p>Address: 5193 Washington Street SW, Covington, GA 30014</p>
-          <p>Call first to confirm current intake procedures and available funding.</p>
-          <a href="https://www.salvationarmyusa.org/ga/covington/washington-st-sw-1/" target="_blank" rel="noopener">Visit Covington service center</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Community Food Pantry</strong>
-          <p>Grocery assistance for individuals and families experiencing food insecurity in the Covington area.</p>
-          <p>Phone: 770-784-0037</p>
-          <p>Address: 7125 Turner Lake Circle SW, Covington, GA 30014</p>
-          <p>Call to confirm distribution days, hours and any eligibility requirements before visiting.</p>
-          <a href="https://www.newtoncan.org/food" target="_blank" rel="noopener">View Newton County food resources</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Project ReNeWal</strong>
-          <p>Confidential support and advocacy for people experiencing domestic violence, including help exploring safety options and referrals.</p>
-          <p><strong>24-hour hotline: 770-860-1666</strong></p>
-          <a href="https://www.projectrenewalga.org/" target="_blank" rel="noopener">Visit Project ReNeWal</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Georgia 211 – Newton County referrals</strong>
-          <p>Call for referrals to local housing, food, utility, transportation and other community resources. Ask for options serving Newton County.</p>
-          <p><strong>Call 211</strong></p>
-          <a href="https://www.211.org/" target="_blank" rel="noopener">Search community resources</a>
-        </div>
-      </div>
+      <div class="directory-list" id="newtonDirectory"></div>
     </div>
 
     <div class="county-section">
       <h3>Georgia – Statewide Support</h3>
-      <div class="directory-list">
-        <div class="directory-item">
-          <strong>Georgia 211</strong>
-          <p>Free information and referrals for housing, food, utilities, transportation, health services and other community support.</p>
-          <p>Call 211 or use the online resource directory.</p>
-          <a href="https://www.211.org/" target="_blank" rel="noopener">Find help through 211</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Georgia Department of Community Affairs</strong>
-          <p>Information about homelessness assistance, coordinated entry and housing service networks across Georgia.</p>
-          <a href="https://dca.georgia.gov/affordable-housing/homelessness-assistance" target="_blank" rel="noopener">Explore homelessness assistance</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Georgia Department of Labor – Career Centers</strong>
-          <p>Job-search assistance, career services, job listings, résumé support and information about training opportunities.</p>
-          <p>Hall and Forsyth Counties: Gainesville Career Center, 2756 Atlanta Highway, Gainesville, GA 30504.</p>
-          <p>Newton County: Covington Career Center, 7249 Industrial Boulevard NE, Covington, GA 30014.</p>
-          <p>Career center contact: 877-709-8185. Call to confirm services and appointments.</p>
-          <a href="https://dol.georgia.gov/locations/career-center" target="_blank" rel="noopener">Find a Georgia Career Center</a>
-          <p><a href="https://dol.georgia.gov/individuals/job-search-assistance" target="_blank" rel="noopener">Explore job-search assistance</a></p>
-        </div>
-
-        <div class="directory-item">
-          <strong>WorkSource Georgia Mountains</strong>
-          <p>Workforce training and education funding for eligible residents of Hall and Forsyth Counties. Programs may help qualifying adults, young people and dislocated workers pay for approved training. Eligibility and available funding vary. This program does not list Newton County in its service area.</p>
-          <p>Phone: 770-538-2727</p>
-          <a href="https://www.gmrc.ga.gov/jobseekers" target="_blank" rel="noopener">Explore job seeker services</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Georgia Legal Services Program</strong>
-          <p>Free civil legal assistance for qualifying low-income Georgians in Hall, Forsyth and Newton Counties. Services may include housing, eviction prevention, family law, public benefits and other civil legal matters. Income, case type and other eligibility requirements apply. Criminal cases are not handled.</p>
-          <p><strong>Statewide intake: 1-833-457-7529</strong></p>
-          <a href="https://www.glsp.org/need-help/" target="_blank" rel="noopener">Check eligibility and apply for help</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>GeorgiaLegalAid.org</strong>
-          <p>Free legal information, self-help guides and links to legal assistance resources for people in Georgia. This is an information resource and does not guarantee attorney representation.</p>
-          <a href="https://www.georgialegalaid.org/" target="_blank" rel="noopener">Explore Georgia legal resources</a>
-        </div>
-
-        <div class="directory-item">
-          <strong>Georgia Domestic Violence Hotline</strong>
-          <p>Statewide confidential support and referrals for people experiencing domestic violence.</p>
-          <p><strong>24-hour hotline: 1-800-334-2836</strong></p>
-          <a href="https://gcadv.org/" target="_blank" rel="noopener">Georgia Coalition Against Domestic Violence</a>
-        </div>
-      </div>
+      <div class="directory-list" id="stateDirectory"></div>
     </div>
   </section>
 
   <div class="safety-notice">
     <strong>Your safety matters.</strong>
-    If you are in immediate danger, call 911. If you are experiencing domestic violence, contact the appropriate confidential hotline above. You do not have to visit a shelter's physical location to ask about help.
+    If you are in immediate danger, call 911. If you are experiencing domestic violence, contact a confidential hotline listed below. You do not have to visit a shelter in person to ask about help. For an immediate mental health or suicide crisis, call or text 988.
   </div>
 
   <div class="notice">
-    <strong>Important:</strong> Georgia Pathways is an independent resource guide, not a government agency or service provider. A listing or finder match does not guarantee assistance or eligibility. Programs may have waiting lists, limited funding, service-area restrictions, appointment requirements and application rules. Contact each organization directly to confirm current services, availability, hours and eligibility. Information should be checked regularly because programs can change.
+    <strong>Important:</strong> Georgia Pathways is an independent resource guide, not a government agency or service provider. A listing or finder match does not guarantee assistance, eligibility, funding or placement. Programs may have waiting lists, service-area restrictions, appointment requirements and application rules. Contact each organization directly to confirm current services, hours, requirements and availability. Information should be checked regularly because programs can change.
+    <p><strong>Directory review date:</strong> December 7, 2026.</p>
   </div>
 </main>
 
@@ -613,379 +362,748 @@
 </footer>
 
 <script>
-  const resources = [
-    {
-      name: "Ninth District Opportunity – Hall County",
-      county: ["hall"],
-      needs: ["housing", "rent", "utilities", "food", "transport", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Community resource coordination, crisis rent and utility assistance, housing advocacy, energy assistance and other support. Ask about current funding and eligibility.",
-      phone: "770-534-8826",
-      link: "https://www.ndo.org/area/hall/",
-      linkText: "Hall County office and services"
-    },
-    {
-      name: "Family Promise of Hall County",
-      county: ["hall"],
-      needs: ["housing", "family", "multiple"],
-      situations: ["homeless", "risk", "unsure"],
-      description: "Family shelter, case management, food, diapers and support for families experiencing housing instability.",
-      phone: "770-535-0786",
-      link: "https://www.familypromisehall.org/get-help",
-      linkText: "Request help"
-    },
-    {
-      name: "Good News at Noon",
-      county: ["hall"],
-      needs: ["housing", "food", "multiple"],
-      situations: ["homeless", "risk", "unsure"],
-      description: "Meals, showers, outreach services and basic necessities. Its transitional shelter includes a men's program. Contact them to confirm intake options.",
-      phone: "770-503-1366",
-      link: "https://goodnewsatnoon.org/",
-      linkText: "Visit website"
-    },
-    {
-      name: "Good Samaritan Food Ministries",
-      county: ["hall"],
-      needs: ["food", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Food assistance and pantry services. Call ahead to confirm distribution details and service requirements.",
-      phone: "770-532-3371",
-      link: "https://www.gmbc.org/",
-      linkText: "Visit organization website"
-    },
-    {
-      name: "Gainesville-Hall Community Food Pantry",
-      county: ["hall"],
-      needs: ["food", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Community food pantry serving people who need grocery assistance.",
-      phone: "678-696-1235",
-      link: "https://communityfoodpantry.net/",
-      linkText: "Visit pantry website"
-    },
-    {
-      name: "South Hall Community Food Pantry",
-      county: ["hall"],
-      needs: ["food", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Food assistance for individuals and families in Hall County. Contact the pantry for current distribution details.",
-      phone: "678-865-6588",
-      link: "https://www.facebook.com/SouthHallCommunityFoodPantry/",
-      linkText: "Find pantry information"
-    },
-    {
-      name: "Gateway Domestic Violence Center",
-      county: ["hall"],
-      needs: ["safety"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Confidential crisis support, emergency shelter and advocacy for survivors of domestic violence and their children. Call the 24-hour hotline.",
-      phone: "24-hour crisis hotline: 770-536-5860",
-      link: "https://www.gatewaydvcenter.org/",
-      linkText: "Visit website"
-    },
-    {
-      name: "Hall Area Transit / WeGo",
-      county: ["hall"],
-      needs: ["transport", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Public transportation and rideshare transportation options in the Gainesville and Hall County area. Ask about routes, fares and eligibility.",
-      phone: "770-503-3333",
-      link: "https://www.gainesville.org/520/WeGo",
-      linkText: "Explore transportation options"
-    },
-    {
-      name: "United Way of Hall County – Compass Center",
-      county: ["hall"],
-      needs: ["housing", "rent", "utilities", "food", "family", "transport", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "A local connection point for housing, food, transportation, financial assistance and other basic-needs referrals.",
-      phone: "770-536-1121",
-      link: "https://www.unitedwayhallcounty.org/gethelp",
-      linkText: "Get connected with help"
-    },
-    {
-      name: "Ninth District Opportunity – Forsyth County",
-      county: ["forsyth"],
-      needs: ["housing", "rent", "utilities", "transport", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Community resource coordination, crisis rent and utility assistance, housing advocacy and other support. Appointments are required; confirm current intake availability.",
-      phone: "770-889-9420",
-      link: "https://www.ndo.org/area/forsyth/",
-      linkText: "Forsyth County office and services"
-    },
-    {
-      name: "The Place",
-      county: ["forsyth"],
-      needs: ["rent", "utilities", "food", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Food pantry, emergency food assistance and possible short-term financial assistance. Financial assistance has eligibility requirements and is limited to qualifying Forsyth and Dawson County residents.",
-      phone: "770-887-1098",
-      link: "https://www.theplacega.org/contact-us/",
-      linkText: "Contact The Place"
-    },
-    {
-      name: "Meals by Grace",
-      county: ["forsyth"],
-      needs: ["food", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Client-choice food pantry and food support for families. Contact the organization about registration and current services.",
-      phone: "Contact through the organization website.",
-      link: "https://mealsbygrace.org/",
-      linkText: "Visit website"
-    },
-    {
-      name: "Cumming First United Methodist Church Food Pantry",
-      county: ["forsyth"],
-      needs: ["food", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Community food pantry offering grocery assistance. Published pantry hours are Wednesday, 9:00–11:00 a.m.; confirm before visiting.",
-      phone: "770-887-2900",
-      link: "https://cfumcga.com/foodpantry",
-      linkText: "Visit pantry information"
-    },
-    {
-      name: "Family Haven of Forsyth County",
-      county: ["forsyth"],
-      needs: ["safety"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Confidential emergency shelter, crisis support, legal advocacy and other services for survivors of domestic violence and their children. Call the 24-hour crisis hotline.",
-      phone: "24-hour crisis hotline: 770-887-1121",
-      link: "https://familyhavenforsyth.org/",
-      linkText: "Visit website"
-    },
-    {
-      name: "United Way of Forsyth & Dawson Counties",
-      county: ["forsyth"],
-      needs: ["housing", "rent", "utilities", "food", "family", "transport", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Community resource connections for financial assistance, housing, shelter, food and other local needs.",
-      phone: "Use the online resource directory for current contact information.",
-      link: "https://www.uwfd.org/resources",
-      linkText: "Explore community resources"
-    },
-    {
-      name: "NewtonCAN",
-      county: ["newton"],
-      needs: ["housing", "rent", "utilities", "food", "family", "transport", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Online community resource guide with connections to local housing, food, financial assistance and other support. NewtonCAN is not staffed to provide individual assistance or referrals.",
-      phone: "Contact through the organization website.",
-      link: "https://www.newtoncan.org/",
-      linkText: "Visit NewtonCAN"
-    },
-    {
-      name: "Garden of Gethsemane Homeless Shelter",
-      county: ["newton"],
-      needs: ["housing", "food", "family", "multiple"],
-      situations: ["homeless", "unsure"],
-      description: "Emergency and transitional shelter for individuals and families, along with meals and community outreach. Shelter intake requires a referral from an appropriate agency. NewtonCAN reports limited capacity due to storm damage. Call before relying on this option.",
-      phone: "770-787-8519",
-      link: "https://www.gardenofgethsemanehomelessshelter.org/",
-      linkText: "Visit shelter website"
-    },
-    {
-      name: "Family Promise of NewRock",
-      county: ["newton"],
-      needs: ["housing", "rent", "family", "multiple"],
-      situations: ["homeless", "risk", "unsure"],
-      description: "Transitional housing for families with minor children in Newton and Rockdale Counties. This is not a same-day emergency shelter. The organization's website currently says it is working toward returning to full service, so call to confirm whether intake is open before relying on this option.",
-      phone: "Intake: 470-721-4549",
-      link: "https://familypromiseofnewrock.org/get-help/",
-      linkText: "Local program details and intake"
-    },
-    {
-      name: "FaithWorks",
-      county: ["newton"],
-      needs: ["rent", "utilities", "multiple"],
-      situations: ["risk", "housed", "unsure"],
-      description: "Limited emergency rent and utility assistance for qualifying Newton County residents. NewtonCAN lists assistance of up to $150, subject to program rules and funding. Applications are taken in person Wednesdays and Fridays from 9:00–11:00 a.m. Call to confirm current requirements.",
-      phone: "770-784-1884",
-      link: "https://www.newtoncan.org/financial-help",
-      linkText: "View financial assistance details"
-    },
-    {
-      name: "Salvation Army – Covington Service Center",
-      county: ["newton"],
-      needs: ["rent", "utilities", "food", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Emergency assistance may include rent, utility bills, food and other basic needs. Assistance is subject to eligibility, funding and program limits. Call first to confirm current intake procedures and availability.",
-      phone: "770-786-2107 or 770-788-8274",
-      link: "https://www.salvationarmyusa.org/ga/covington/washington-st-sw-1/",
-      linkText: "Visit Covington service center"
-    },
-    {
-      name: "Community Food Pantry",
-      county: ["newton"],
-      needs: ["food", "family", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Grocery assistance for individuals and families experiencing food insecurity in the Covington area. Call to confirm distribution days, hours and eligibility requirements.",
-      phone: "770-784-0037",
-      link: "https://www.newtoncan.org/food",
-      linkText: "View Newton County food resources"
-    },
-    {
-      name: "Project ReNeWal",
-      county: ["newton"],
-      needs: ["safety"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Confidential support and advocacy for people experiencing domestic violence, including help exploring safety options and referrals.",
-      phone: "24-hour hotline: 770-860-1666",
-      link: "https://www.projectrenewalga.org/",
-      linkText: "Visit Project ReNeWal"
-    },
+const allSituations = ["homeless","risk","housed","unsure"];
 
-    {
-      name: "Georgia Department of Labor – Career Centers",
-      county: ["hall", "forsyth", "newton"],
-      needs: ["employment", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Job-search assistance, career services, job listings, résumé support and information about training opportunities. Hall and Forsyth residents are served by the Gainesville Career Center at 2756 Atlanta Highway, Gainesville, GA 30504. Newton residents are served by the Covington Career Center at 7249 Industrial Boulevard NE, Covington, GA 30014. Call to confirm services and appointments.",
-      phone: "Career center contact: 877-709-8185",
-      link: "https://dol.georgia.gov/locations/career-center",
-      linkText: "Find a Georgia Career Center"
-    },
-    {
-      name: "WorkSource Georgia Mountains",
-      county: ["hall", "forsyth"],
-      needs: ["employment", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Workforce training and education funding for eligible residents of Hall and Forsyth Counties. Programs may help qualifying adults, young people and dislocated workers pay for approved training. Eligibility and available funding vary.",
-      phone: "770-538-2727",
-      link: "https://www.gmrc.ga.gov/jobseekers",
-      linkText: "Explore job seeker services"
-    },
-    {
-      name: "Georgia Legal Services Program",
-      county: ["hall", "forsyth", "newton"],
-      needs: ["legal"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Free civil legal assistance for qualifying low-income Georgians in Hall, Forsyth and Newton Counties. Services may include housing, eviction prevention, family law, public benefits and other civil legal matters. Income, case type and other eligibility requirements apply. Criminal cases are not handled.",
-      phone: "Statewide intake: 1-833-457-7529",
-      link: "https://www.glsp.org/need-help/",
-      linkText: "Check eligibility and apply for help"
-    },
-    {
-      name: "GeorgiaLegalAid.org",
-      county: ["hall", "forsyth", "newton"],
-      needs: ["legal"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Free legal information, self-help guides and links to legal assistance resources for people in Georgia. This is an information resource and does not guarantee attorney representation.",
-      phone: "Use the website for legal information and self-help resources.",
-      link: "https://www.georgialegalaid.org/",
-      linkText: "Explore Georgia legal resources"
-    },
-    {
-      name: "Georgia 211",
-      county: ["hall", "forsyth", "newton"],
-      needs: ["housing", "rent", "utilities", "food", "family", "transport", "safety", "employment", "legal", "multiple"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Statewide information and referrals for housing, food, utilities, transportation, employment, legal resources and other community services. Ask for options serving your county.",
-      phone: "Call 211 or use the online resource directory.",
-      link: "https://www.211.org/",
-      linkText: "Find community help"
-    },
-    {
-      name: "Georgia Department of Community Affairs",
-      county: ["hall", "forsyth", "newton"],
-      needs: ["housing", "rent", "multiple"],
-      situations: ["homeless", "risk", "unsure"],
-      description: "Statewide information about homelessness assistance, coordinated entry and local housing service networks.",
-      phone: "Use the website to locate the appropriate local housing contact.",
-      link: "https://dca.georgia.gov/affordable-housing/homelessness-assistance",
-      linkText: "Explore housing assistance"
-    },
-    {
-      name: "Georgia Domestic Violence Hotline",
-      county: ["hall", "forsyth", "newton"],
-      needs: ["safety"],
-      situations: ["homeless", "risk", "housed", "unsure"],
-      description: "Statewide confidential support and referrals for people experiencing domestic violence.",
-      phone: "24-hour hotline: 1-800-334-2836",
-      link: "https://gcadv.org/",
-      linkText: "Visit Georgia Coalition Against Domestic Violence"
-    }
-  ];
+const resources = [
+  // HALL COUNTY
+  {
+    name:"Ninth District Opportunity – Hall County",
+    county:["hall"],
+    category:"Housing, rent, utilities and basic needs",
+    needs:["housing","rent","utilities","food","transport","multiple"],
+    situations:allSituations,
+    description:"Community assistance, crisis rent and utility programs, energy assistance, housing advocacy and other support.",
+    phone:"770-534-8826",
+    url:"https://www.ndo.org/area/hall/",
+    linkText:"Hall County office and services",
+    eligibility:"Programs have individual eligibility rules and funding limits. Ask about current applications."
+  },
+  {
+    name:"Family Promise of Hall County",
+    county:["hall"],
+    category:"Family housing and support",
+    needs:["housing","family","childcare","food","multiple"],
+    situations:["homeless","risk","unsure"],
+    description:"Family-focused support including shelter, case management, food, diapers, counseling and career assistance.",
+    phone:"770-535-0786",
+    url:"https://www.familypromisehall.org/get-help",
+    linkText:"Request help",
+    eligibility:"Serves families with children in Hall County. Call Monday–Friday, 8 a.m.–5 p.m., to discuss available programs."
+  },
+  {
+    name:"Good News at Noon",
+    county:["hall"],
+    category:"Shelter and basic necessities",
+    needs:["housing","food","clothing","hygiene","healthcare","multiple"],
+    situations:["homeless","risk","unsure"],
+    description:"Outreach, meals, food pantry, clothing, shoes, sleeping bags, hygiene supplies, showers, identification assistance and transitional shelter services.",
+    phone:"770-503-1366",
+    url:"https://goodnewsatnoon.org/",
+    linkText:"Visit website",
+    eligibility:"Shelter programs have their own intake requirements. Contact the organization to confirm current availability and services."
+  },
+  {
+    name:"Good Samaritan Food Ministries",
+    county:["hall"],
+    category:"Food assistance",
+    needs:["food","family","multiple"],
+    situations:allSituations,
+    description:"Food assistance and pantry services for people experiencing food insecurity.",
+    phone:"770-532-3371",
+    url:"https://www.gmbc.org/",
+    linkText:"Visit organization website",
+    eligibility:"Call ahead to confirm distribution details and service requirements."
+  },
+  {
+    name:"Gainesville-Hall Community Food Pantry",
+    county:["hall"],
+    category:"Food assistance",
+    needs:["food","family","multiple"],
+    situations:allSituations,
+    description:"Community food pantry serving people who need grocery assistance.",
+    phone:"678-696-1235",
+    url:"https://communityfoodpantry.net/",
+    linkText:"Visit pantry website",
+    eligibility:"Contact the pantry for current distribution information."
+  },
+  {
+    name:"South Hall Community Food Pantry",
+    county:["hall"],
+    category:"Food assistance",
+    needs:["food","family","multiple"],
+    situations:allSituations,
+    description:"Food assistance for individuals and families in Hall County.",
+    phone:"678-865-6588",
+    url:"https://www.facebook.com/SouthHallCommunityFoodPantry/",
+    linkText:"Find pantry information",
+    eligibility:"Contact the pantry for current distribution details."
+  },
+  {
+    name:"Gateway Domestic Violence Center",
+    county:["hall"],
+    category:"Domestic violence and safety",
+    needs:["safety","housing","family","multiple"],
+    situations:allSituations,
+    description:"Confidential crisis support, emergency shelter and advocacy for survivors of domestic violence and their children.",
+    phone:"24-hour crisis hotline: 770-536-5860",
+    url:"https://www.gatewaydvcenter.org/",
+    linkText:"Visit website",
+    eligibility:"Confidential support. Call the hotline to discuss safe options."
+  },
+  {
+    name:"Hall Area Transit / WeGo",
+    county:["hall"],
+    category:"Transportation",
+    needs:["transport","healthcare","employment","multiple"],
+    situations:allSituations,
+    description:"Public transportation and rideshare transportation options in the Gainesville and Hall County area.",
+    phone:"770-503-3333",
+    url:"https://www.gainesville.org/520/WeGo",
+    linkText:"Explore transportation options",
+    eligibility:"Ask about routes, fares, schedules and eligibility."
+  },
+  {
+    name:"United Way of Hall County – Compass Center",
+    county:["hall"],
+    category:"Community resource navigation",
+    needs:["housing","rent","utilities","food","family","transport","benefits","multiple"],
+    situations:allSituations,
+    description:"A local connection point for housing, food, transportation, financial assistance and other basic-needs referrals.",
+    phone:"770-536-1121",
+    url:"https://www.unitedwayhallcounty.org/gethelp",
+    linkText:"Get connected with help",
+    eligibility:"Call to speak with Compass Center staff about local resources."
+  },
+  {
+    name:"Helping Hands of Hall County",
+    county:["hall"],
+    category:"Basic needs and transportation",
+    needs:["food","clothing","hygiene","transport","benefits","multiple"],
+    situations:allSituations,
+    description:"Outreach support that may include food, clothing, shoes, hygiene items, transportation to important appointments and help navigating social services.",
+    phone:"678-316-3914",
+    url:"https://www.hhofhc.org/services",
+    linkText:"Explore services",
+    eligibility:"Contact the organization to ask about current outreach and assistance availability."
+  },
+  {
+    name:"Good News Clinics",
+    county:["hall"],
+    category:"Medical and dental care",
+    needs:["healthcare","multiple"],
+    situations:allSituations,
+    description:"Non-emergency medical and dental care for qualifying uninsured residents of Hall County.",
+    phone:"770-503-1369",
+    address:"810 Pine Street, Gainesville, GA 30501",
+    url:"https://www.goodnewsclinics.org/",
+    linkText:"Clinic information and appointments",
+    eligibility:"Published criteria include Hall County residency, age 18–65, income at or below 150% of the federal poverty level, and lack of qualifying health coverage. Appointments and eligibility screening are required."
+  },
+  {
+    name:"Avita Community Partners – Hall County",
+    county:["hall"],
+    category:"Mental health and disability services",
+    needs:["mentalhealth","disability","healthcare","family","multiple"],
+    situations:allSituations,
+    description:"Public behavioral health and developmental disability services for adults, children, adolescents and families.",
+    phone:"Adult services: 678-207-2900 | Youth services: 678-207-2950 | Disability services: 678-207-1660",
+    address:"Gainesville service locations",
+    url:"https://www.avitapartners.org/contact/offices-and-locations",
+    linkText:"Find Hall County services",
+    eligibility:"Ask about intake, payment options, program availability and service eligibility."
+  },
+  {
+    name:"Hall County DFCS",
+    county:["hall"],
+    category:"Public benefits and family support",
+    needs:["benefits","food","healthcare","childcare","family","multiple"],
+    situations:allSituations,
+    description:"Local Division of Family and Children Services office serving Hall County residents. DFCS handles applications and case services for SNAP, Medicaid, TANF and childcare assistance.",
+    phone:"770-532-5298 | Statewide customer service: 877-423-4746",
+    address:"970 McEver Road, Gainesville, GA 30504",
+    url:"https://dfcs.georgia.gov/locations/hall-county",
+    linkText:"Hall County DFCS office",
+    eligibility:"Program eligibility varies. Applications can also be submitted through Georgia Gateway."
+  },
+  {
+    name:"Hall County Health Department",
+    county:["hall"],
+    category:"Public health services",
+    needs:["healthcare","family","multiple"],
+    situations:allSituations,
+    description:"Local public health department and community health services.",
+    phone:"770-531-5600",
+    address:"1290 Athens Street, Gainesville, GA 30507",
+    url:"https://phdistrict2.org/",
+    linkText:"Public health services",
+    eligibility:"Contact the health department about available services, fees and appointments."
+  },
 
-  // Automatically select the county passed from the homepage.
-  const pageParams = new URLSearchParams(window.location.search);
-  const homepageCounty = pageParams.get("county");
+  // FORSYTH COUNTY
+  {
+    name:"Ninth District Opportunity – Forsyth County",
+    county:["forsyth"],
+    category:"Housing, rent and utilities",
+    needs:["housing","rent","utilities","transport","multiple"],
+    situations:allSituations,
+    description:"Community resource coordination, crisis rent and utility assistance, housing advocacy and other support.",
+    phone:"770-889-9420",
+    url:"https://www.ndo.org/area/forsyth/",
+    linkText:"Forsyth County office and services",
+    eligibility:"Appointments are required. Confirm current intake availability, funding and eligibility."
+  },
+  {
+    name:"The Place",
+    county:["forsyth"],
+    category:"Food and financial assistance",
+    needs:["rent","utilities","food","family","multiple"],
+    situations:allSituations,
+    description:"Food pantry, emergency food assistance and possible short-term financial assistance for qualifying residents.",
+    phone:"770-887-1098",
+    url:"https://www.theplacega.org/contact-us/",
+    linkText:"Contact The Place",
+    eligibility:"Financial assistance is limited and has eligibility requirements for qualifying Forsyth and Dawson County residents. Published pantry hours should be confirmed before visiting."
+  },
+  {
+    name:"Meals by Grace",
+    county:["forsyth"],
+    category:"Food assistance",
+    needs:["food","family","multiple"],
+    situations:allSituations,
+    description:"Client-choice food pantry and food support for families.",
+    phone:"Contact through the organization website.",
+    address:"3540 Keith Bridge Road, Cumming, GA 30041",
+    url:"https://mealsbygrace.org/",
+    linkText:"Visit website",
+    eligibility:"Contact the organization about registration, service area and current pantry availability."
+  },
+  {
+    name:"Cumming First United Methodist Church Food Pantry",
+    county:["forsyth"],
+    category:"Food assistance",
+    needs:["food","family","multiple"],
+    situations:allSituations,
+    description:"Community food pantry offering grocery assistance.",
+    phone:"770-887-2900",
+    url:"https://cfumcga.com/foodpantry",
+    linkText:"Visit pantry information",
+    eligibility:"Published pantry hours are Wednesday, 9–11 a.m. Confirm before visiting."
+  },
+  {
+    name:"Family Haven of Forsyth County",
+    county:["forsyth"],
+    category:"Domestic violence and safety",
+    needs:["safety","housing","family","multiple"],
+    situations:allSituations,
+    description:"Confidential emergency shelter, crisis support, legal advocacy and services for survivors of domestic violence and their children.",
+    phone:"24-hour crisis hotline: 770-887-1121 | Office: 770-889-6384",
+    url:"https://familyhavenforsyth.org/",
+    linkText:"Visit website",
+    eligibility:"Confidential support. Call the hotline to discuss safety and available services."
+  },
+  {
+    name:"United Way of Forsyth & Dawson Counties",
+    county:["forsyth"],
+    category:"Community resource navigation",
+    needs:["housing","rent","utilities","food","family","transport","benefits","multiple"],
+    situations:allSituations,
+    description:"Community resource connections for financial assistance, housing, shelter, food and other local needs.",
+    phone:"Use the online resource directory for current contact information.",
+    url:"https://www.uwfd.org/resources",
+    linkText:"Explore community resources",
+    eligibility:"Contact the organization or use its resource directory to identify local programs."
+  },
+  {
+    name:"The Drop",
+    county:["forsyth"],
+    category:"Young adult support",
+    needs:["housing","food","clothing","hygiene","transport","employment","mentalhealth","healthcare","multiple"],
+    situations:["homeless","risk","housed","unsure"],
+    description:"A supportive day center offering basic-needs support, food pantry access, hygiene supplies, transportation assistance, housing-barrier support, coaching and connections to community partners.",
+    phone:"470-695-4986",
+    address:"133 Samaritan Drive, Suite 109, Cumming, GA 30040",
+    url:"https://www.thedropfoco.com/our-services",
+    linkText:"Explore services",
+    eligibility:"The Drop currently describes its primary population as young adults ages 18–24 experiencing homelessness or housing insecurity. Confirm eligibility before visiting."
+  },
+  {
+    name:"Forsyth Community Clinic",
+    county:["forsyth"],
+    category:"Medical care",
+    needs:["healthcare","mentalhealth","multiple"],
+    situations:allSituations,
+    description:"No-cost basic healthcare, wellness services, medication assistance, diagnostic testing and referrals for qualifying uninsured adults.",
+    phone:"678-812-6622",
+    address:"102 Mary Alice Park Road, Suite 803, Cumming, GA 30040",
+    url:"https://forsythcommunityclinic.org/",
+    linkText:"Clinic information and appointments",
+    eligibility:"Published criteria include Forsyth County residency, age 18–65, no health insurance and qualifying income. Contact the clinic about appointments and required documents."
+  },
+  {
+    name:"Avita Community Partners – Forsyth County",
+    county:["forsyth"],
+    category:"Mental health and disability services",
+    needs:["mentalhealth","disability","healthcare","family","multiple"],
+    situations:allSituations,
+    description:"Behavioral health and developmental disability services for individuals and families.",
+    phone:"Behavioral health: 678-341-3840 | Disability services: 678-513-5799",
+    address:"125 North Corners Parkway, Cumming, GA 30040",
+    url:"https://www.avitapartners.org/contact/offices-and-locations",
+    linkText:"Find Forsyth County services",
+    eligibility:"Contact Avita about intake, payment options and eligibility."
+  },
+  {
+    name:"Forsyth County DFCS",
+    county:["forsyth"],
+    category:"Public benefits and family support",
+    needs:["benefits","food","healthcare","childcare","family","multiple"],
+    situations:allSituations,
+    description:"Local Division of Family and Children Services office serving Forsyth County. Handles public assistance programs including SNAP, Medicaid, TANF and childcare assistance.",
+    phone:"770-781-6700 | Statewide customer service: 877-423-4746",
+    address:"6435 Shiloh Road, Suite C, Alpharetta, GA 30005",
+    url:"https://dfcs.georgia.gov/locations/forsyth-county-0",
+    linkText:"Forsyth County DFCS office",
+    eligibility:"This office serves Forsyth County but is physically located in Alpharetta. Confirm the location and office hours before traveling."
+  },
 
-  if (["hall", "forsyth", "newton"].includes(homepageCounty)) {
-    document.getElementById("county").value = homepageCounty;
+  // NEWTON COUNTY
+  {
+    name:"NewtonCAN",
+    county:["newton"],
+    category:"Community resource directory",
+    needs:["housing","rent","utilities","food","family","transport","benefits","multiple"],
+    situations:allSituations,
+    description:"Online community resource guide with information about local housing, food, financial assistance and other support.",
+    phone:"Contact through the organization website.",
+    url:"https://www.newtoncan.org/",
+    linkText:"Visit NewtonCAN",
+    eligibility:"NewtonCAN is an online resource guide, not a staffed organization providing individual assistance or direct referrals."
+  },
+  {
+    name:"Garden of Gethsemane Homeless Shelter",
+    county:["newton"],
+    category:"Emergency and transitional shelter",
+    needs:["housing","food","family","multiple"],
+    situations:["homeless","unsure"],
+    description:"Emergency and transitional shelter for individuals and families, along with meals and community outreach.",
+    phone:"770-787-8519",
+    address:"7133 Turner Lake Circle SW, Covington, GA 30014",
+    url:"https://www.gardenofgethsemanehomelessshelter.org/",
+    linkText:"Visit shelter website",
+    eligibility:"Shelter intake requires a referral from an appropriate agency. NewtonCAN reports limited capacity due to storm damage. Call before relying on this option."
+  },
+  {
+    name:"Family Promise of NewRock",
+    county:["newton"],
+    category:"Family transitional housing",
+    needs:["housing","rent","family","multiple"],
+    situations:["homeless","risk","unsure"],
+    description:"Transitional housing and family support for families with minor children in Newton and Rockdale Counties.",
+    phone:"Intake: 470-721-4549",
+    url:"https://familypromiseofnewrock.org/get-help/",
+    linkText:"Local program details and intake",
+    eligibility:"Not a same-day emergency shelter. The organization has reported working toward returning to full service. Call to confirm intake is open."
+  },
+  {
+    name:"FaithWorks",
+    county:["newton"],
+    category:"Rent and utility assistance",
+    needs:["rent","utilities","multiple"],
+    situations:["risk","housed","unsure"],
+    description:"Limited emergency rent and utility assistance for qualifying Newton County residents.",
+    phone:"770-784-1884",
+    address:"7129 Turner Lake Circle SW, Covington, GA 30014",
+    url:"https://www.newtoncan.org/financial-help",
+    linkText:"View financial assistance details",
+    eligibility:"NewtonCAN lists assistance of up to $150, subject to program rules and funding. Applications are listed for Wednesdays and Fridays, 9–11 a.m. Call to confirm current requirements."
+  },
+  {
+    name:"Salvation Army – Covington Service Center",
+    county:["newton"],
+    category:"Emergency financial and food assistance",
+    needs:["rent","utilities","food","family","multiple"],
+    situations:allSituations,
+    description:"Emergency assistance may include rent, utility bills, food and other basic needs.",
+    phone:"770-786-2107 or 770-788-8274",
+    address:"5193 Washington Street SW, Covington, GA 30014",
+    url:"https://www.salvationarmyusa.org/ga/covington/washington-st-sw-1/",
+    linkText:"Visit Covington service center",
+    eligibility:"Subject to eligibility, funding and program limits. NewtonCAN lists a once-in-a-lifetime limit for certain rent or utility assistance. Call first."
+  },
+  {
+    name:"Community Food Pantry",
+    county:["newton"],
+    category:"Food assistance",
+    needs:["food","family","multiple"],
+    situations:allSituations,
+    description:"Grocery assistance for individuals and families experiencing food insecurity in the Covington area.",
+    phone:"770-784-0037",
+    address:"7125 Turner Lake Circle SW, Covington, GA 30014",
+    url:"https://www.newtoncan.org/food",
+    linkText:"View Newton County food resources",
+    eligibility:"Call to confirm distribution days, hours and requirements before visiting."
+  },
+  {
+    name:"Project ReNeWal",
+    county:["newton"],
+    category:"Domestic violence and safety",
+    needs:["safety","housing","family","multiple"],
+    situations:allSituations,
+    description:"Confidential support and advocacy for people experiencing domestic violence, including help exploring safety options and referrals.",
+    phone:"24-hour hotline: 770-860-1666",
+    url:"https://www.projectrenewalga.org/",
+    linkText:"Visit Project ReNeWal",
+    eligibility:"Confidential support. Call the hotline to discuss safe options."
+  },
+  {
+    name:"Newton County DFCS",
+    county:["newton"],
+    category:"Public benefits and family support",
+    needs:["benefits","food","healthcare","childcare","family","multiple"],
+    situations:allSituations,
+    description:"Local Division of Family and Children Services office serving Newton County. Handles public assistance programs including SNAP, Medicaid, TANF and childcare assistance.",
+    phone:"770-784-2490 | Statewide customer service: 877-423-4746",
+    address:"4117 Mill Street NE, Covington, GA 30014",
+    url:"https://dfcs.georgia.gov/locations/newton-county",
+    linkText:"Newton County DFCS office",
+    eligibility:"Program eligibility varies. Applications can also be submitted through Georgia Gateway."
+  },
+
+  // STATEWIDE GEORGIA RESOURCES
+  {
+    name:"Georgia 211",
+    county:["all"],
+    category:"Community referrals",
+    needs:["housing","rent","utilities","food","family","childcare","transport","clothing","hygiene","healthcare","mentalhealth","disability","seniors","benefits","employment","legal","safety","multiple"],
+    situations:allSituations,
+    description:"Statewide information and referrals for housing, food, utilities, transportation, health services, employment, legal resources and other community needs.",
+    phone:"Call 211",
+    url:"https://www.211.org/",
+    linkText:"Find community help",
+    eligibility:"Ask specifically for programs serving Hall, Forsyth or Newton County."
+  },
+  {
+    name:"Georgia Gateway – Benefits Application Portal",
+    county:["all"],
+    category:"Public benefits and applications",
+    needs:["benefits","food","healthcare","childcare","family","utilities","multiple"],
+    situations:allSituations,
+    description:"Georgia's official portal for applying for and managing SNAP, Medicaid, PeachCare for Kids, TANF, WIC and Childcare and Parent Services (CAPS). Users can also upload documents and check application status.",
+    phone:"Gateway support: 877-423-4746",
+    url:"https://gateway.ga.gov/",
+    linkText:"Apply for or manage benefits",
+    eligibility:"Each program has separate eligibility rules. Applying is free."
+  },
+  {
+    name:"Georgia WIC Program",
+    county:["all"],
+    category:"Nutrition support for women, infants and children",
+    needs:["food","family","healthcare","benefits","multiple"],
+    situations:allSituations,
+    description:"Nutrition assistance and support for qualifying pregnant and postpartum women, infants and children.",
+    phone:"800-228-9173",
+    url:"https://dph.georgia.gov/WIC",
+    linkText:"Georgia WIC information",
+    eligibility:"Eligibility depends on household circumstances and program requirements. Contact WIC or apply through Georgia Gateway."
+  },
+  {
+    name:"Georgia CAPS – Childcare and Parent Services",
+    county:["all"],
+    category:"Childcare financial assistance",
+    needs:["childcare","family","benefits","multiple"],
+    situations:allSituations,
+    description:"Georgia's childcare assistance program helps qualifying families pay for childcare while meeting approved work, education or other program requirements.",
+    phone:"833-442-2277",
+    url:"https://families.decal.ga.gov/ChildCare/ParentServices",
+    linkText:"Explore childcare assistance",
+    eligibility:"Eligibility, approved providers and available funding vary. Apply and review current rules through Georgia's official program."
+  },
+  {
+    name:"Georgia Medicaid and PeachCare for Kids",
+    county:["all"],
+    category:"Health coverage",
+    needs:["healthcare","family","benefits","multiple"],
+    situations:allSituations,
+    description:"Public health coverage programs for qualifying adults and children in Georgia.",
+    phone:"877-423-4746",
+    url:"https://medicaid.georgia.gov/how-apply",
+    linkText:"Learn about health coverage",
+    eligibility:"Eligibility depends on age, household circumstances, income and program rules. Applications are available through Georgia Gateway."
+  },
+  {
+    name:"Georgia Department of Community Affairs",
+    county:["all"],
+    category:"Housing and homelessness assistance",
+    needs:["housing","rent","multiple"],
+    situations:["homeless","risk","unsure"],
+    description:"Statewide information about homelessness assistance, coordinated entry and local housing service networks.",
+    phone:"Use the website to locate the appropriate local housing contact.",
+    url:"https://dca.georgia.gov/affordable-housing/homelessness-assistance",
+    linkText:"Explore homelessness assistance",
+    eligibility:"Contact the appropriate local coordinated-entry or housing provider to learn about access and eligibility."
+  },
+  {
+    name:"Georgia Department of Labor – Career Centers",
+    county:["all"],
+    category:"Employment services",
+    needs:["employment","multiple"],
+    situations:allSituations,
+    description:"Job-search assistance, career services, job listings, résumé support and information about training opportunities.",
+    phone:"877-709-8185",
+    url:"https://dol.georgia.gov/locations/career-center",
+    linkText:"Find a Georgia Career Center",
+    eligibility:"Call to locate the career center serving your county and confirm appointments and services."
+  },
+  {
+    name:"WorkSource Georgia Mountains",
+    county:["hall","forsyth"],
+    category:"Job training and education",
+    needs:["employment","family","multiple"],
+    situations:allSituations,
+    description:"Workforce training and education funding for eligible residents of Hall and Forsyth Counties. Programs may help qualifying adults, young people and dislocated workers pay for approved training.",
+    phone:"770-538-2727",
+    url:"https://www.gmrc.ga.gov/jobseekers",
+    linkText:"Explore job seeker services",
+    eligibility:"Eligibility and available funding vary. Newton County is not listed in this program's service area."
+  },
+  {
+    name:"Georgia Legal Services Program",
+    county:["all"],
+    category:"Free civil legal assistance",
+    needs:["legal","housing","rent","safety","benefits","multiple"],
+    situations:allSituations,
+    description:"Free civil legal assistance for qualifying low-income Georgians. Services may include housing, eviction prevention, family law, public benefits and other civil legal matters.",
+    phone:"Statewide intake: 1-833-457-7529",
+    url:"https://www.glsp.org/need-help/",
+    linkText:"Check eligibility and apply for help",
+    eligibility:"Income, case type and other eligibility requirements apply. Criminal cases are not handled."
+  },
+  {
+    name:"GeorgiaLegalAid.org",
+    county:["all"],
+    category:"Legal information and self-help",
+    needs:["legal","housing","rent","safety","benefits","multiple"],
+    situations:allSituations,
+    description:"Free legal information, self-help guides and links to legal assistance resources for people in Georgia.",
+    phone:"Use the website for legal information and self-help resources.",
+    url:"https://www.georgialegalaid.org/",
+    linkText:"Explore Georgia legal resources",
+    eligibility:"This is an information resource and does not guarantee attorney representation."
+  },
+  {
+    name:"Georgia Domestic Violence Hotline",
+    county:["all"],
+    category:"Domestic violence and safety",
+    needs:["safety","housing","family","multiple"],
+    situations:allSituations,
+    description:"Statewide confidential support and referrals for people experiencing domestic violence.",
+    phone:"24-hour hotline: 1-800-334-2836",
+    url:"https://gcadv.org/",
+    linkText:"Georgia Coalition Against Domestic Violence",
+    eligibility:"Confidential support and referral assistance."
+  },
+  {
+    name:"Georgia Aging and Disability Resource Connection",
+    county:["all"],
+    category:"Disability, aging and caregiver support",
+    needs:["disability","seniors","healthcare","benefits","transport","family","multiple"],
+    situations:allSituations,
+    description:"Statewide information and assistance connecting older adults, people with disabilities, families and caregivers to services and long-term support options.",
+    phone:"866-552-4464",
+    url:"https://aging.georgia.gov/programs-and-services/adrc",
+    linkText:"Find aging and disability support",
+    eligibility:"Serves all Georgia counties. Ask to speak with an information specialist about local services."
+  },
+  {
+    name:"Avita Community Partners – Crisis Support",
+    county:["hall","forsyth"],
+    category:"Mental health crisis support",
+    needs:["mentalhealth","healthcare","disability","multiple"],
+    situations:allSituations,
+    description:"Behavioral health crisis support and services for people in Avita's service area, including Hall and Forsyth Counties.",
+    phone:"Crisis hotline: 800-715-4225",
+    url:"https://www.avitapartners.org/",
+    linkText:"Visit Avita Community Partners",
+    eligibility:"For an immediate emergency, call 911. Contact Avita to confirm the appropriate crisis service."
+  },
+  {
+    name:"988 Suicide & Crisis Lifeline",
+    county:["all"],
+    category:"Immediate mental health crisis support",
+    needs:["mentalhealth","healthcare","safety","multiple"],
+    situations:allSituations,
+    description:"Free, confidential support for people experiencing suicidal thoughts, emotional distress or a mental health crisis. Call or text 988.",
+    phone:"Call or text 988",
+    url:"https://988lifeline.org/",
+    linkText:"988 Lifeline information",
+    eligibility:"Available nationwide, 24 hours a day. Call 911 for immediate physical danger or a life-threatening emergency."
+  }
+];
+
+// Build the directory from the same resource list used by the finder.
+function createDirectoryCard(resource) {
+  const card = document.createElement("article");
+  card.className = "directory-item";
+
+  const category = document.createElement("div");
+  category.className = "category";
+  category.textContent = resource.category;
+
+  const heading = document.createElement("h4");
+  heading.textContent = resource.name;
+
+  const description = document.createElement("p");
+  description.textContent = resource.description;
+
+  card.append(category, heading, description);
+
+  if (resource.phone) {
+    const phone = document.createElement("p");
+    phone.textContent = "Phone: " + resource.phone;
+    card.appendChild(phone);
   }
 
-  document.getElementById("finderForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+  if (resource.address) {
+    const address = document.createElement("p");
+    address.textContent = "Location: " + resource.address;
+    card.appendChild(address);
+  }
 
-    const county = document.getElementById("county").value;
-    const need = document.getElementById("need").value;
-    const situation = document.getElementById("situation").value;
+  if (resource.eligibility) {
+    const eligibility = document.createElement("p");
+    eligibility.className = "eligibility";
+    eligibility.textContent = resource.eligibility;
+    card.appendChild(eligibility);
+  }
 
-    const matches = resources.filter(resource =>
-      resource.county.includes(county) &&
-      resource.needs.includes(need) &&
-      resource.situations.includes(situation)
-    );
+  const link = document.createElement("a");
+  link.href = resource.url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = resource.linkText || "Visit website";
+  card.appendChild(link);
 
-    const resultsSection = document.getElementById("results");
-    const resultsContainer = document.getElementById("resourceResults");
+  return card;
+}
 
-    resultsContainer.innerHTML = "";
+function populateDirectory() {
+  const sections = {
+    hall:document.getElementById("hallDirectory"),
+    forsyth:document.getElementById("forsythDirectory"),
+    newton:document.getElementById("newtonDirectory"),
+    state:document.getElementById("stateDirectory")
+  };
 
-    if (matches.length === 0) {
-      const message = document.createElement("div");
-      message.className = "no-results";
-
-      const heading = document.createElement("h3");
-      heading.textContent = "Let's try another route.";
-
-      const paragraph = document.createElement("p");
-      paragraph.textContent = "We don't have a direct match for those answers yet. Try selecting 'Several needs or help figuring out where to start,' or contact Georgia 211 for additional referrals.";
-
-      const link = document.createElement("a");
-      link.href = "https://www.211.org/";
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "Visit Georgia 211";
-
-      message.append(heading, paragraph, link);
-      resultsContainer.appendChild(message);
-    } else {
-      matches.forEach(resource => {
-        const card = document.createElement("article");
-        card.className = "resource-card";
-
-        const tag = document.createElement("span");
-        tag.className = "tag";
-        tag.textContent = "Potential pathway";
-
-        const heading = document.createElement("h3");
-        heading.textContent = resource.name;
-
-        const description = document.createElement("p");
-        description.textContent = resource.description;
-
-        const phone = document.createElement("p");
-        phone.textContent = "Phone: " + resource.phone;
-
-        const link = document.createElement("a");
-        link.href = resource.link;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = resource.linkText;
-
-        card.append(tag, heading, description, phone, link);
-        resultsContainer.appendChild(card);
-      });
-    }
-
-    resultsSection.style.display = "block";
-    resultsSection.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
+  resources.forEach(resource => {
+    resource.county.forEach(county => {
+      if (county === "all") {
+        sections.state.appendChild(createDirectoryCard(resource));
+      } else if (sections[county]) {
+        sections[county].appendChild(createDirectoryCard(resource));
+      }
     });
   });
+}
+
+populateDirectory();
+
+// Automatically select a county passed from the homepage.
+const pageParams = new URLSearchParams(window.location.search);
+const homepageCounty = pageParams.get("county");
+
+if (["hall","forsyth","newton"].includes(homepageCounty)) {
+  document.getElementById("county").value = homepageCounty;
+}
+
+document.getElementById("finderForm").addEventListener("submit",function(event) {
+  event.preventDefault();
+
+  const county = document.getElementById("county").value;
+  const need = document.getElementById("need").value;
+  const situation = document.getElementById("situation").value;
+
+  const matches = resources.filter(resource =>
+    (resource.county.includes(county) || resource.county.includes("all")) &&
+    resource.needs.includes(need) &&
+    resource.situations.includes(situation)
+  );
+
+  const resultsSection = document.getElementById("results");
+  const resultsContainer = document.getElementById("resourceResults");
+
+  resultsContainer.innerHTML = "";
+
+  if (matches.length === 0) {
+    const message = document.createElement("div");
+    message.className = "no-results";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "Let's try another route.";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = "We don't have a direct match for those answers yet. Try selecting 'Several needs or help figuring out where to start,' or contact Georgia 211 for additional referrals.";
+
+    const link = document.createElement("a");
+    link.href = "https://www.211.org/";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Visit Georgia 211";
+
+    message.append(heading,paragraph,link);
+    resultsContainer.appendChild(message);
+  } else {
+    matches.forEach(resource => {
+      const card = document.createElement("article");
+      card.className = "resource-card";
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = resource.category;
+
+      const heading = document.createElement("h3");
+      heading.textContent = resource.name;
+
+      const description = document.createElement("p");
+      description.textContent = resource.description;
+
+      card.append(tag,heading,description);
+
+      if (resource.phone) {
+        const phone = document.createElement("p");
+        phone.textContent = "Phone: " + resource.phone;
+        card.appendChild(phone);
+      }
+
+      if (resource.address) {
+        const address = document.createElement("p");
+        address.textContent = "Location: " + resource.address;
+        card.appendChild(address);
+      }
+
+      if (resource.eligibility) {
+        const eligibility = document.createElement("p");
+        eligibility.className = "eligibility";
+        eligibility.textContent = resource.eligibility;
+        card.appendChild(eligibility);
+      }
+
+      const link = document.createElement("a");
+      link.href = resource.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = resource.linkText || "Visit website";
+      card.appendChild(link);
+
+      resultsContainer.appendChild(card);
+    });
+  }
+
+  resultsSection.style.display = "block";
+  resultsSection.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+});
 </script>
 </body>
 </html>
